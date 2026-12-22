@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Café De Gevel – Order delivery</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#B4412F">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="De Gevel">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-512.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#EBEFEC;--surface:#fff;--ink:#14201F;--muted:#5B6A68;--line:#D3DBD8;--brand:#B4412F;--on-brand:#fff;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1819;--surface:#172426;--ink:#E8EEEC;--muted:#9AABA8;--line:#2A3B3D;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1819;--surface:#172426;--ink:#E8EEEC;--muted:#9AABA8;--line:#2A3B3D;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Instrument Sans",system-ui,sans-serif}
+.app{max-width:520px;margin:0 auto;padding-bottom:110px}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;line-height:1.1}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.hero{background:var(--brand);color:var(--on-brand);padding:20px 20px 0;transition:background .25s}
+.brandbar{display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.swatches{display:flex;gap:8px;align-items:center}
+.sw{width:22px;height:22px;border-radius:50%;border:2px solid #fff8;padding:0}
+.sw[aria-pressed="true"]{border-color:#fff;box-shadow:0 0 0 2px #0006}
+.hero h1{font-size:38px;font-weight:800;margin:22px 0 6px}
+.hero p{margin:0 0 16px;opacity:.92}
+.gables{display:block;width:100%;height:46px;margin-top:6px}
+.gables path{fill:var(--bg)}
+.info{display:flex;gap:18px;padding:14px 20px;font-size:14px;color:var(--muted);border-bottom:1px solid var(--line)}
+.info b{color:var(--ink)}
+.tabs{display:flex;gap:6px;padding:12px 20px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;overflow-x:auto}
+.tab{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.list{padding:4px 20px}
+.item{display:flex;gap:14px;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line)}
+.item h3{font-size:18px;font-weight:600}
+.item p{margin:4px 0 8px;color:var(--muted);font-size:14px}
+.price{font-weight:600}
+.add{align-self:center;min-width:44px;height:44px;border-radius:12px;border:1.5px solid var(--brand);background:transparent;color:var(--brand);font-size:22px;line-height:1}
+.qty{display:flex;align-items:center;gap:2px;align-self:center}
+.qty button{width:40px;height:44px;border:1.5px solid var(--brand);background:var(--brand);color:var(--on-brand);font-size:20px}
+.qty button:first-child{border-radius:12px 0 0 12px}.qty button:last-child{border-radius:0 12px 12px 0}
+.qty span{min-width:30px;text-align:center;font-weight:600}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 35%)}
+.cta{display:flex;justify-content:space-between;width:100%;max-width:488px;margin:0 auto;border:0;border-radius:14px;background:var(--brand);color:var(--on-brand);padding:15px 18px;font-weight:600;font-size:16px}
+.cta[disabled]{background:var(--line);color:var(--muted);cursor:default}
+.sheet{position:fixed;inset:0;background:var(--bg);z-index:20;overflow:auto;padding:calc(18px + env(safe-area-inset-top,0px)) 20px 40px}
+.sheet .in{max-width:520px;margin:0 auto}
+.sheet[hidden]{display:none}
+.back{border:0;background:none;padding:8px 0;color:var(--muted)}
+.sheet h2{font-size:30px;margin:8px 0 16px}
+.row{display:flex;justify-content:space-between;padding:8px 0}
+.total{border-top:1px solid var(--line);margin-top:8px;padding-top:12px;font-weight:600;font-size:18px}
+.note{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:14px 0;font-size:14px;color:var(--muted)}
+label{display:block;font-size:14px;color:var(--muted);margin:12px 0 4px}
+input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit}
+.steps{list-style:none;padding:0;margin:18px 0}
+.steps li{display:flex;gap:12px;align-items:center;padding:12px 0;color:var(--muted)}
+.steps li::before{content:"";width:14px;height:14px;border-radius:50%;border:2px solid var(--line);flex:none}
+.steps li.done{color:var(--ink)}.steps li.done::before{background:var(--brand);border-color:var(--brand)}
+.steps li.now{color:var(--ink);font-weight:600}.steps li.now::before{border-color:var(--brand)}
+.mode{display:flex;border:1px solid #fff8;border-radius:999px;overflow:hidden}.mode button{border:0;background:transparent;color:var(--on-brand);padding:6px 12px;font-size:13px}.mode button[aria-pressed="true"]{background:#fff;color:var(--brand)}
+.item.off{opacity:.55}
+.stats{display:flex;gap:10px;margin:14px 0}.stat{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px}.stat b{display:block;font:800 22px "Bricolage Grotesque",system-ui,sans-serif}.stat span{font-size:13px;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
+.badge{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--line)}.badge.new{background:var(--brand);color:var(--on-brand)}
+.sm{padding:10px 14px;border:0;border-radius:10px;background:var(--brand);color:var(--on-brand);font-weight:600;margin-top:10px}
+.price-in{width:100px;padding:8px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hero">
+    <div class="brandbar"><div class="mode" role="group" aria-label="View"><button data-v="cust" aria-pressed="true">Customer</button><button data-v="rest" aria-pressed="false">Restaurant</button></div>
+      <div class="swatches" role="group" aria-label="Restaurant colour">
+        <button class="sw" style="background:#B4412F" data-c="#B4412F" aria-pressed="true" aria-label="Brick red"></button>
+        <button class="sw" style="background:#2B4C9B" data-c="#2B4C9B" aria-pressed="false" aria-label="Delft blue"></button>
+        <button class="sw" style="background:#1F6F78" data-c="#1F6F78" aria-pressed="false" aria-label="Canal green"></button>
+      </div></div>
+    <h1>Café De Gevel</h1>
+    <p>Dutch and Indonesian classics, Jordaan, Amsterdam</p>
+    <svg class="gables" viewBox="0 0 480 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46V30h20l10-12 10 12h20V22l12-10 12 10v8h18l10-14 10 14h22V20l14-12 14 12v10h20l10-12 10 12h22V26l12-18 12 18v4h20l10-14 10 14h22V22l14-10 14 10v8h20l10-12 10 12h18V46z"/></svg>
+  </header>
+  <div class="info"><span><b>30–40 min</b> delivery</span><span>Min. order <b>€15</b></span><span>Fee <b>€2.50</b></span></div>
+  <nav class="tabs" role="tablist" id="tabs"></nav>
+  <main class="list" id="list"></main>
+</div>
+<div class="bar"><button class="cta" id="open" disabled><span id="cnt">Basket is empty</span><span id="sub"></span></button></div>
+
+<section class="sheet" id="cart" hidden><div class="in">
+  <button class="back" data-close>‹ Back to menu</button>
+  <h2>Your order</h2><div id="lines"></div>
+  <div class="row"><span>Subtotal</span><span id="st"></span></div>
+  <div class="row"><span>Delivery</span><span id="fee"></span></div>
+  <div class="row total"><span>Total</span><span id="tt"></span></div>
+  <div class="note" id="hint"></div>
+  <label for="addr">Delivery address</label><input id="addr" value="Prinsengracht 123, 1015 DV Amsterdam" autocomplete="street-address">
+  <label for="when">Delivery time</label><input id="when" value="As soon as possible" readonly>
+  <p class="note">Payment by iDEAL, card or cash on delivery would be set up here.</p>
+  <button class="cta" id="pay"><span>Place order</span><span id="pt"></span></button>
+</div></section>
+
+<section class="sheet" id="done" hidden><div class="in">
+  <h2>Order placed</h2>
+  <p id="eta" style="margin:0;color:var(--muted)">Estimated arrival in 30–40 minutes.</p>
+  <ol class="steps" id="steps"></ol>
+  <p class="note">Demo: open the restaurant view to accept this order and watch the status change here.</p>
+  <button class="cta" id="torest" style="margin-bottom:10px"><span>Open restaurant view</span></button>
+  <button class="cta" id="again"><span>Start a new order</span></button>
+</div></section>
+
+<section class="sheet" id="rest" hidden><div class="in">
+  <button class="back" id="rback">‹ Back to customer view</button>
+  <h2>Restaurant dashboard</h2>
+  <p style="margin:0;color:var(--muted)">Café De Gevel · accepting orders</p>
+  <div class="stats" id="stats"></div>
+  <div class="tabs" style="position:static;padding:0 0 8px"><button class="tab" role="tab" data-rt="orders">Orders</button><button class="tab" role="tab" data-rt="menu">Menu</button></div>
+  <div id="rbody"></div>
+</div></section>
+
+<script>
+const MENU={
+ "Snacks":[["Bitterballen (8)","Crispy beef ragout, served with mustard.",8.5],["Haring broodje","Dutch new herring, onion and pickle on a soft bun.",6.5],["Kaassoufflé","Fried cheese pastry with chilli jam.",5.5]],
+ "Mains":[["Boerenkool stamppot","Mash with kale, smoked sausage and gravy.",15.5],["Nasi goreng speciaal","Fried rice, chicken satay, fried egg and atjar.",14.5],["Kipsaté met pindasaus","Four skewers, peanut sauce, rice and cucumber.",13.5],["Vegetarische rijsttafel","Seven small dishes with rice, for one.",17.5]],
+ "Dessert & drinks":[["Stroopwafel met ijs","Warm stroopwafel, vanilla ice cream, caramel.",6.5],["Radler 0.33 l","Beer with lemon, light and fresh.",4.5],["Verse muntthee","Fresh mint tea.",3.5]]};
+const MIN=15,FEE=2.5,FREE=35,eur=n=>"€"+n.toFixed(2).replace(".",",");
+const cart={};let tab=Object.keys(MENU)[0];const $=s=>document.querySelector(s);
+const key=n=>n;
+function price(n){for(const c in MENU)for(const i of MENU[c])if(i[0]==n)return i[2]}
+function totals(){let st=0,c=0;for(const n in cart){st+=cart[n]*price(n);c+=cart[n]}return{st,c,fee:st>=FREE||!c?0:FEE}}
+function render(){
+ $("#tabs").innerHTML=Object.keys(MENU).map(t=>`<button class="tab" role="tab" aria-selected="${t==tab}" data-t="${t}">${t}</button>`).join("");
+ $("#list").innerHTML=MENU[tab].map(([n,d,p])=>{const q=cart[n]||0;
+  if(OFF.has(n))return `<div class="item off"><div><h3>${n}</h3><p>${d}</p><span class="price">Sold out today</span></div></div>`;
+  return `<div class="item"><div><h3>${n}</h3><p>${d}</p><span class="price">${eur(p)}</span></div>`+
+  (q?`<div class="qty"><button data-m="${n}" aria-label="Remove one ${n}">−</button><span>${q}</span><button data-p="${n}" aria-label="Add one ${n}">+</button></div>`:`<button class="add" data-p="${n}" aria-label="Add ${n}">+</button>`)+`</div>`}).join("");
+ const t=totals(),b=$("#open");b.disabled=!t.c;
+ $("#cnt").textContent=t.c?`View basket · ${t.c} item${t.c>1?"s":""}`:"Basket is empty";$("#sub").textContent=t.c?eur(t.st):"";
+}
+function renderCart(){
+ const t=totals();
+ $("#lines").innerHTML=Object.keys(cart).map(n=>`<div class="item" style="align-items:center"><div><h3 style="font-size:16px">${n}</h3><span class="price">${eur(price(n)*cart[n])}</span></div><div class="qty"><button data-m="${n}" aria-label="Remove one ${n}">−</button><span>${cart[n]}</span><button data-p="${n}" aria-label="Add one ${n}">+</button></div></div>`).join("");
+ $("#st").textContent=eur(t.st);$("#fee").textContent=t.fee?eur(t.fee):"Free";$("#tt").textContent=eur(t.st+t.fee);$("#pt").textContent=eur(t.st+t.fee);
+ const need=MIN-t.st,free=FREE-t.st;
+ $("#hint").textContent=need>0?`Add ${eur(need)} more to reach the minimum order.`:free>0?`Add ${eur(free)} more for free delivery.`:"You get free delivery.";
+ $("#pay").disabled=need>0;
+ if(!t.c)show("cart",false);
+}
+function show(id,on){$("#"+id).hidden=!on;document.body.style.overflow=on?"hidden":""}
+document.addEventListener("click",e=>{
+ const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.t){tab=t.dataset.t;render()}
+ else if(t.dataset.p||t.dataset.m){const n=t.dataset.p||t.dataset.m;cart[n]=(cart[n]||0)+(t.dataset.p?1:-1);if(cart[n]<=0)delete cart[n];render();if(!$("#cart").hidden)renderCart()}
+ else if(t.id=="open"){renderCart();show("cart",true)}
+ else if(t.dataset.close!==undefined)show("cart",false)
+ else if(t.dataset.c){document.documentElement.style.setProperty("--brand",t.dataset.c);document.querySelectorAll(".sw").forEach(s=>s.setAttribute("aria-pressed",s==t))}
+ else if(t.id=="pay"&&!t.disabled)place()
+ else if(t.id=="again"){for(const k in cart)delete cart[k];show("done",false);show("cart",false);render()}
+});
+const OFF=new Set(),ST=["new","preparing","ready","delivered"],SL={new:"New",preparing:"Preparing",ready:"Ready for courier",delivered:"Delivered"},NEXT={new:"Accept order",preparing:"Mark as ready",ready:"Courier picked up"};
+const S=["Order received","Kitchen is preparing your food","Courier is on the way","Delivered"];
+let orders=[{id:1041,items:{"Bitterballen (8)":2,"Radler 0.33 l":2},total:26,addr:"Egelantiersgracht 40",status:"preparing"},{id:1042,items:{"Nasi goreng speciaal":1,"Kaassoufflé":1},total:20,addr:"Westerstraat 18",status:"new"}],cur=null,rtab="orders";
+function place(){const t=totals();cur={id:1043+orders.length-2,items:{...cart},total:t.st+t.fee,addr:$("#addr").value,status:"new"};orders.unshift(cur);show("cart",false);show("done",true);drawSteps()}
+function drawSteps(){if(!cur)return;const i=ST.indexOf(cur.status);$("#steps").innerHTML=S.map((s,k)=>`<li class="${k<i||i==3?"done":k==i?"now":""}">${s}</li>`).join("");$("#eta").textContent=i==3?"Enjoy your meal.":"Estimated arrival in 30–40 minutes."}
+function renderRest(){
+ const open=orders.filter(o=>o.status!="delivered").length,rev=orders.reduce((a,o)=>a+o.total,0)+312;
+ $("#stats").innerHTML=`<div class="stat"><b>${orders.length+12}</b><span>Orders today</span></div><div class="stat"><b>${open}</b><span>Open now</span></div><div class="stat"><b>${eur(rev)}</b><span>Revenue</span></div>`;
+ document.querySelectorAll("[data-rt]").forEach(b=>b.setAttribute("aria-selected",b.dataset.rt==rtab));
+ $("#rbody").innerHTML=rtab=="orders"?orders.map(o=>`<div class="card"><div class="row" style="padding:0"><b>Order #${o.id}</b><span class="badge ${o.status}">${SL[o.status]}</span></div><div style="color:var(--muted);font-size:14px;margin-top:6px">${Object.keys(o.items).map(n=>o.items[n]+"× "+n).join(", ")}<br>${o.addr} · ${eur(o.total)}</div>${NEXT[o.status]?`<button class="sm" data-o="${o.id}">${NEXT[o.status]}</button>`:""}</div>`).join(""):Object.keys(MENU).map(c=>`<h3 style="margin:16px 0 4px;font-size:18px">${c}</h3>`+MENU[c].map(i=>`<div class="card"><div class="row" style="padding:0"><b>${i[0]}</b><label style="margin:0;color:var(--ink)"><input type="checkbox" style="width:auto" data-a="${i[0]}" ${OFF.has(i[0])?"":"checked"}> Available</label></div><label>Price (€)</label><input class="price-in" type="number" step="0.5" min="0" value="${i[2]}" data-pr="${i[0]}"></div>`).join("")).join("");
+}
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.v=="rest"||t.id=="torest"){renderRest();show("rest",true)}
+ else if(t.id=="rback"){show("rest",false);if(!$("#done").hidden)document.body.style.overflow="hidden";render();drawSteps()}
+ else if(t.dataset.rt){rtab=t.dataset.rt;renderRest()}
+ else if(t.dataset.o){const o=orders.find(x=>x.id==t.dataset.o);o.status=ST[ST.indexOf(o.status)+1];renderRest()}
+});
+document.addEventListener("change",e=>{const t=e.target;
+ if(t.dataset.a){t.checked?OFF.delete(t.dataset.a):OFF.add(t.dataset.a)}
+ if(t.dataset.pr){for(const c in MENU)for(const i of MENU[c])if(i[0]==t.dataset.pr)i[2]=Math.max(0,+t.value||0)}
+});
+render();
+</script>
+<script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+</body>
+</html>

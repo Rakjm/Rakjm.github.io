@@ -1,0 +1,11 @@
+{
+  "background_color": "#ebefec",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "Café De Gevel – Delivery",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "De Gevel",
+  "start_url": "/",
+  "theme_color": "#b4412f"
+}
