@@ -1,7 +1,7 @@
 import { geocode, gpsErr, reverseGeocode, shortAddr } from "../geo.js";
 import { T } from "../i18n.js";
 import { state } from "../state.js";
-import { $, show } from "../ui.js";
+import { $, show, esc } from "../ui.js";
 
 let pending = null;
 
@@ -26,7 +26,7 @@ export async function searchAddr() {
   try {
     results = await geocode(v);
     $("#alist").innerHTML = results
-      .map((x, i) => `<button class="res" data-ai="${i}">${shortAddr(x)}</button>`)
+      .map((x, i) => `<button class="res" data-ai="${i}">${esc(shortAddr(x))}</button>`)
       .join("");
     $("#amsg").textContent = results.length ? "" : T("No results");
   } catch (e) {

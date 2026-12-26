@@ -2,7 +2,7 @@ import { STORES } from "../data/demo.js";
 import { T } from "../i18n.js";
 import { myOrders } from "../services/orders.js";
 import { cart, state } from "../state.js";
-import { $, eur, show } from "../ui.js";
+import { $, eur, show, esc } from "../ui.js";
 import { clearCart, renderCart } from "./cart.js";
 import { openStore, renderStore } from "./store.js";
 
@@ -12,10 +12,10 @@ export function renderHistory() {
     ? l
         .map(
           ([o, i]) =>
-            `<div class="card"><div class="row" style="padding:0"><b>${STORES[o.s].n}</b><span>${o.ts.toLocaleDateString(state.lang, { day: "numeric", month: "short" })}</span></div><div style="color:var(--muted);font-size:14px;margin-top:6px">${Object.keys(
+            `<div class="card"><div class="row" style="padding:0"><b>${esc(STORES[o.s].n)}</b><span>${o.ts.toLocaleDateString(state.lang, { day: "numeric", month: "short" })}</span></div><div style="color:var(--muted);font-size:14px;margin-top:6px">${Object.keys(
               o.items,
             )
-              .map(n => o.items[n] + "× " + n)
+              .map(n => o.items[n] + "× " + esc(n))
               .join(
                 ", ",
               )}</div><div class="row" style="padding:8px 0 0"><b>${eur(o.total)}</b><button class="sm" style="margin:0" data-re="${i}">${T("Reorder")}</button></div></div>`,

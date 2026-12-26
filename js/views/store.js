@@ -2,7 +2,7 @@ import { EMOJI, STORES } from "../data/demo.js";
 import { T } from "../i18n.js";
 import { soldOut } from "../services/stores.js";
 import { cart, state } from "../state.js";
-import { $, eur, setPressed } from "../ui.js";
+import { $, eur, setPressed, esc } from "../ui.js";
 import { renderCart, totals } from "./cart.js";
 
 let tab = Object.keys(state.menu)[0];
@@ -15,15 +15,15 @@ export function renderStore() {
     .map(([n, d, p]) => {
       const q = cart[n] || 0;
       if (soldOut.has(n))
-        return `<div class="item off"><div><h3>${n}</h3><p>${T(d)}</p><span class="price">${T("Sold out today")}</span></div></div>`;
+        return `<div class="item off"><div><h3>${esc(n)}</h3><p>${esc(T(d))}</p><span class="price">${T("Sold out today")}</span></div></div>`;
       return (
-        `<div class="item"><div><h3>${n}</h3><p>${T(d)}</p><span class="price">${eur(p)}</span></div>` +
+        `<div class="item"><div><h3>${esc(n)}</h3><p>${esc(T(d))}</p><span class="price">${eur(p)}</span></div>` +
         '<div class="rt"><div class="thumb">' +
         (EMOJI[n] || state.store.e) +
         "</div>" +
         (q
-          ? `<div class="qty"><button data-m="${n}" aria-label="${T("Remove one")} ${n}">−</button><span>${q}</span><button data-p="${n}" aria-label="${T("Add one")} ${n}">+</button></div>`
-          : `<button class="add" data-p="${n}" aria-label="${T("Add")} ${n}">+</button>`) +
+          ? `<div class="qty"><button data-m="${esc(n)}" aria-label="${T("Remove one")} ${esc(n)}">−</button><span>${q}</span><button data-p="${esc(n)}" aria-label="${T("Add one")} ${esc(n)}">+</button></div>`
+          : `<button class="add" data-p="${esc(n)}" aria-label="${T("Add")} ${esc(n)}">+</button>`) +
         `</div></div>`
       );
     })

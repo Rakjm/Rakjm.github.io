@@ -3,7 +3,7 @@ import { T } from "../i18n.js";
 import { addToHistory, createOrder } from "../services/orders.js";
 import { isOpen, price } from "../services/stores.js";
 import { cart, state } from "../state.js";
-import { $, eur, show } from "../ui.js";
+import { $, eur, show, esc } from "../ui.js";
 import { renderTracking } from "./tracking.js";
 
 export function totals() {
@@ -24,7 +24,7 @@ export function renderCart() {
   $("#lines").innerHTML = Object.keys(cart)
     .map(
       n =>
-        `<div class="item" style="align-items:center"><div><h3 style="font-size:16px">${n}</h3><span class="price">${eur(price(n) * cart[n])}</span></div><div class="qty"><button data-m="${n}" aria-label="${T("Remove one")} ${n}">−</button><span>${cart[n]}</span><button data-p="${n}" aria-label="${T("Add one")} ${n}">+</button></div></div>`,
+        `<div class="item" style="align-items:center"><div><h3 style="font-size:16px">${esc(n)}</h3><span class="price">${eur(price(n) * cart[n])}</span></div><div class="qty"><button data-m="${esc(n)}" aria-label="${T("Remove one")} ${esc(n)}">−</button><span>${cart[n]}</span><button data-p="${esc(n)}" aria-label="${T("Add one")} ${esc(n)}">+</button></div></div>`,
     )
     .join("");
   $("#st").textContent = eur(t.st);
@@ -64,7 +64,7 @@ export function clearCart() {
   for (const k in cart) delete cart[k];
 }
 function placeOrder() {
-  if (!isOpen()) {
+  if (!isOpen(state.store)) {
     $("#hint").textContent = T("The restaurant is not accepting orders right now.");
     return;
   }
@@ -77,11 +77,13 @@ function placeOrder() {
     s: STORES.indexOf(state.store),
     tip: t.tip,
     mode: state.mode,
+    note: $("#onote").value.trim(),
   });
   addToHistory(state.order);
   state.promo = false;
   state.tip = 0;
   $("#pmsg").textContent = "";
+  $("#onote").value = "";
   show("cart", false);
   show("done", true);
   renderTracking();

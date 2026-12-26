@@ -199,4 +199,4 @@ export const DEMO_HISTORY = [
   },
 ];
 // Numeri di partenza del pannello ristorante, solo per la presentazione.
-const DEMO_STATS = { orders: 12, revenue: 312 };
+export const DEMO_STATS = { orders: 12, revenue: 312 };

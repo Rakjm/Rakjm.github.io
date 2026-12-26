@@ -1,21 +1,23 @@
-import { STORES } from "../data/demo.js";
+import { STORES, DEMO_STATS } from "../data/demo.js";
 import { T } from "../i18n.js";
 import { RIDER } from "../services/location.js";
 import { STATUS_LABELS, acceptOrder, declineOrder, deliver, markReady, orders } from "../services/orders.js";
-import { setAvailable, setOpen, setPrice, soldOut } from "../services/stores.js";
+import { setAvailable, setOpen, setPrice, soldOut, isOpen } from "../services/stores.js";
 import { state } from "../state.js";
-import { $, eur, setPressed } from "../ui.js";
+import { $, eur, setPressed, esc } from "../ui.js";
 import { renderTracking } from "./tracking.js";
 
 let restaurantTab = "orders";
 const NEXT = { preparing: "Mark as ready" };
 export function renderRestaurant() {
-  $("#rest .in>p").textContent = state.store.n + " · " + T("accepting orders");
+  $("#rest .in>p").textContent = state.store.n + " · " + T(isOpen(state.store) ? "accepting orders" : "Paused");
+  setPressed("open", isOpen(state.store) ? "1" : "0");
   const ml = orders.filter(o => o.s == STORES.indexOf(state.store)),
-    open = ml.filter(o => o.status != "delivered").length,
-    rev = ml.reduce((a, o) => a + o.total, 0) + 312;
+    valid = ml.filter(o => o.status != "rejected"),
+    open = valid.filter(o => o.status != "delivered").length,
+    rev = valid.reduce((a, o) => a + o.total, 0) + DEMO_STATS.revenue;
   $("#stats").innerHTML =
-    `<div class="stat"><b>${ml.length + 12}</b><span>${T("Orders today")}</span></div><div class="stat"><b>${open}</b><span>${T("Open now")}</span></div><div class="stat"><b>${eur(rev)}</b><span>${T("Revenue")}</span></div>`;
+    `<div class="stat"><b>${valid.length + DEMO_STATS.orders}</b><span>${T("Orders today")}</span></div><div class="stat"><b>${open}</b><span>${T("Open now")}</span></div><div class="stat"><b>${eur(rev)}</b><span>${T("Revenue")}</span></div>`;
   document.querySelectorAll("[data-rt]").forEach(b => b.setAttribute("aria-selected", b.dataset.rt == restaurantTab));
   $("#rbody").innerHTML =
     restaurantTab == "orders"
@@ -25,10 +27,10 @@ export function renderRestaurant() {
               `<div class="card"><div class="row" style="padding:0"><b>${T("Order")} #${o.id}</b><span class="badge ${o.status}">${T(STATUS_LABELS[o.status])}</span></div><div style="color:var(--muted);font-size:14px;margin-top:6px">${Object.keys(
                 o.items,
               )
-                .map(n => o.items[n] + "× " + n)
+                .map(n => o.items[n] + "× " + esc(n))
                 .join(
                   ", ",
-                )}<br>${o.addr} · ${eur(o.total)}</div>${orderActions(o)}${NEXT[o.status] ? `<button class="sm" data-o="${o.id}">${T(NEXT[o.status])}</button>` : ""}</div>`,
+                )}<br>${esc(o.addr)} · ${eur(o.total)}${o.note ? `<br>📝 ${esc(o.note)}` : ""}</div>${orderActions(o)}${NEXT[o.status] ? `<button class="sm" data-o="${o.id}">${T(NEXT[o.status])}</button>` : ""}</div>`,
           )
           .join("")
       : Object.keys(state.menu)
@@ -38,7 +40,7 @@ export function renderRestaurant() {
               state.menu[c]
                 .map(
                   i =>
-                    `<div class="card"><div class="row" style="padding:0"><b>${i[0]}</b><label style="margin:0;color:var(--ink)"><input type="checkbox" style="width:auto" data-a="${i[0]}" ${soldOut.has(i[0]) ? "" : "checked"}> ${T("Available")}</label></div><label>${T("Price (€)")}</label><input class="price-in" type="number" step="0.5" min="0" value="${i[2]}" data-pr="${i[0]}"></div>`,
+                    `<div class="card"><div class="row" style="padding:0"><b>${esc(i[0])}</b><label style="margin:0;color:var(--ink)"><input type="checkbox" style="width:auto" data-a="${esc(i[0])}" ${soldOut.has(i[0]) ? "" : "checked"}> ${T("Available")}</label></div><label>${T("Price (€)")}</label><input class="price-in" type="number" step="0.5" min="0" value="${i[2]}" data-pr="${esc(i[0])}"></div>`,
                 )
                 .join(""),
           )
@@ -57,7 +59,7 @@ function orderActions(o) {
   if (o.status == "ready" && o.mode == "pickup")
     return `<button class="sm" data-hand="${o.id}">${T("Handed to customer")}</button>`;
   if (o.mode != "pickup" && (o.status == "preparing" || o.status == "ready"))
-    return `<div class="mut">🛵 ${o.rider ? T("Rider {0} accepted your order.", RIDER.name) : T("Waiting for a rider")}</div>`;
+    return `<div class="mut">🛵 ${o.rider ? T("Rider {0} accepted your order.", esc(RIDER.name)) : T("Waiting for a rider")}</div>`;
   return "";
 }
 function refresh() {
@@ -88,8 +90,8 @@ export const restaurantClicks = {
     refresh();
   },
   open: t => {
-    setOpen(t.dataset.open == "1");
-    setPressed("open", t.dataset.open);
+    setOpen(state.store, t.dataset.open == "1");
+    renderRestaurant();
   },
 };
 export function onMenuChange(t) {

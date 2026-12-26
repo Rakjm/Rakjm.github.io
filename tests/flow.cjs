@@ -55,6 +55,7 @@ const place = { lat: "52.3702", lon: "4.8952", display_name: "Damrak 1, Amsterda
   // ristorante
   await click("#again"); await click("[data-home]"); await logout(); await login("ristorante"); await p.waitForSelector("#rest:visible"); await snap("ristorante");
   const card = () => p.locator("#rbody .card", { hasText: "#1043" });
+  if (!out) { assert.match(await card().innerText(), /Senza cipolla <b>grazie<\/b>/); assert.equal(await card().locator("b", { hasText: /^grazie$/ }).count(), 0); }
   await click('[data-rt="menu"]'); await p.locator('[data-a="Nasi goreng speciaal"]').uncheck(); await p.fill('[data-pr="Verse muntthee"]', "4"); await p.keyboard.press("Tab"); await snap("menu ristorante");
   await click('[data-rt="orders"]'); await card().getByText("Accept · 20").click(); await snap("piatto esaurito");
   await click('[data-rt="menu"]'); await p.locator('[data-a="Nasi goreng speciaal"]').check(); await click('[data-rt="orders"]');
@@ -74,7 +75,19 @@ const place = { lat: "52.3702", lon: "4.8952", display_name: "Damrak 1, Amsterda
   await p.fill("#ac", "pizza-2026"); await click("#asubmit"); await p.waitForSelector("#rest:visible"); await snap("ristorante nuovo");
   assert.match(await text("#rest .in>p"), /Pizzeria Napoli/);
 
-  if (!out) await require("./extra.cjs")({ p, click, text, login, logout, assert }).catch(e => { if (e.code != "MODULE_NOT_FOUND") throw e; });
+  // La pausa riguarda solo il proprio locale (qui Pizzeria Napoli) e resta dopo un nuovo accesso
+  await click('[data-open="0"]'); assert.match(await text("#rest .in>p"), /Paused/); await logout();
+  await login("ristorante"); await p.waitForSelector("#rest:visible"); assert.match(await text("#rest .in>p"), /accepting orders/); await logout();
+  await login("cliente"); await p.waitForSelector("#home:visible");
+  const order = async store => { await click(`[data-s="${store}"]`); await click(".add"); await click("#open"); await click("#pay"); };
+  await order(2); assert.match(await text("#hint"), /not accepting/); await click("#cart [data-close]"); await click("[data-home]");
+  await order(0); await p.waitForSelector("#done:visible");
+  // Un ordine rifiutato non conta come aperto né nell'incasso
+  await click("#again"); await click("[data-home]"); await logout(); await login("ristorante"); await p.waitForSelector("#rest:visible");
+  const stats = () => p.locator("#stats b").allInnerTexts(), money = s => +s.replace(/[^\d,]/g, "").replace(",", ".");
+  const before = await stats(); await p.locator("[data-dec]").first().click(); const after = await stats();
+  assert.equal(+after[1], before[1] - 1); assert.ok(money(after[2]) < money(before[2]));
+
   assert.deepEqual(errors, []);
   if (out) fs.writeFileSync(out, snaps.join("\n"));
   console.log("OK:", snaps.length, "passaggi, nessun errore in console");

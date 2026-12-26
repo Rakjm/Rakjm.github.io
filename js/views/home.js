@@ -1,7 +1,7 @@
 import { STORES } from "../data/demo.js";
 import { T } from "../i18n.js";
 import { favourites, state } from "../state.js";
-import { $, eur, setPressed } from "../ui.js";
+import { $, eur, setPressed, esc } from "../ui.js";
 import { renderCart } from "./cart.js";
 import { openStore, renderStore, renderStoreHeader } from "./store.js";
 
@@ -41,7 +41,7 @@ export function renderHome() {
     ? f
         .map(
           ([s, i]) =>
-            `<div class="sc"><button class="heart" data-fav="${i}" aria-label="${T("Favourites")}">${favourites.has(i) ? "❤️" : "🤍"}</button><button class="store" data-s="${i}"><div class="cover" style="--c:${s.g}"><div class="pills"><span class="pill">⭐ ${s.r}</span><span class="pill">${s.eta} min</span></div><em>${s.e}</em></div><div class="sb"><b>${s.n}</b><small>${T(s.tag)}</small><span>🛵 ${state.mode == "pickup" ? T("Pickup") : eur(s.fee)}</span></div></button></div>`,
+            `<div class="sc"><button class="heart" data-fav="${i}" aria-label="${T("Favourites")}">${favourites.has(i) ? "❤️" : "🤍"}</button><button class="store" data-s="${i}"><div class="cover" style="--c:${s.g}"><div class="pills"><span class="pill">⭐ ${s.r}</span><span class="pill">${s.eta} min</span></div><em>${s.e}</em></div><div class="sb"><b>${esc(s.n)}</b><small>${esc(T(s.tag))}</small><span>🛵 ${state.mode == "pickup" ? T("Pickup") : eur(s.fee)}</span></div></button></div>`,
         )
         .join("")
     : `<p>${T("No results")}</p>`;

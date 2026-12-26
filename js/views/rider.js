@@ -3,7 +3,7 @@ import { distanceKm, etaMin, gpsErr, mapSVG, riderPos, storeLatLng } from "../ge
 import { T } from "../i18n.js";
 import { RIDER, startTracking, stopTracking } from "../services/location.js";
 import { deliver, orders, pickUp, simulateRide, takeJob } from "../services/orders.js";
-import { $, eur } from "../ui.js";
+import { $, eur, esc } from "../ui.js";
 import { renderTracking } from "./tracking.js";
 
 let gpsError = "";
@@ -34,7 +34,7 @@ export function renderRider() {
         : st == "ready"
           ? `<button class="cta" data-pick="${j.id}"><span>${T("Picked up · start delivery")}</span></button>`
           : `<button class="cta" disabled><span>${T("Waiting for the order to be ready")}</span></button>`;
-    b.innerHTML = `<div class="card"><b>#${j.id} · ${R.n}</b><div class="mut">${T("Pickup")}: ${R.n}${st == "ontheway" ? "" : " · " + km.toFixed(1) + " km"}<br>${T("Drop-off")}: ${j.addr}<br>${T("Earnings")} ${eur(3 + (j.tip || 0))}</div></div>${mapSVG(j)}<div style="margin-top:14px">${btn}</div>`;
+    b.innerHTML = `<div class="card"><b>#${j.id} · ${esc(R.n)}</b><div class="mut">${T("Pickup")}: ${esc(R.n)}${st == "ontheway" ? "" : " · " + km.toFixed(1) + " km"}<br>${T("Drop-off")}: ${esc(j.addr)}<br>${T("Earnings")} ${eur(3 + (j.tip || 0))}</div></div>${mapSVG(j)}<div style="margin-top:14px">${btn}</div>`;
     return;
   }
   const of = orders.filter(o => ["preparing", "ready"].includes(o.status) && !o.rider && o.mode != "pickup");
@@ -42,7 +42,7 @@ export function renderRider() {
     ? of
         .map(o => {
           const R = STORES[o.s];
-          return `<div class="card"><b>${R.n}</b> → ${o.addr}<div class="mut">${distanceKm(storeLatLng(o), o.ll).toFixed(1)} km · ${T("Earnings")} ${eur(3 + (o.tip || 0))}</div><button class="sm" data-acj="${o.id}">${T("Accept job")}</button></div>`;
+          return `<div class="card"><b>${esc(R.n)}</b> → ${esc(o.addr)}<div class="mut">${distanceKm(storeLatLng(o), o.ll).toFixed(1)} km · ${T("Earnings")} ${eur(3 + (o.tip || 0))}</div><button class="sm" data-acj="${o.id}">${T("Accept job")}</button></div>`;
         })
         .join("")
     : `<p>${T("No orders nearby yet. New orders will appear here.")}</p>`;

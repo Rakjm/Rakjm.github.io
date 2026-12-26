@@ -3,6 +3,9 @@ import { state } from "./state.js";
 export const $ = s => document.querySelector(s);
 
 export const eur = n => "€" + n.toFixed(2).replace(".", ",");
+const ENTITIES = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+// Da usare per ogni testo scritto da utenti o arrivato da fuori, prima di metterlo in innerHTML.
+export const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ENTITIES[c]);
 // Ruolo richiesto da ogni pannello. È solo un controllo visivo: i permessi veri spettano al server.
 const NEEDS = {
   rest: "restaurant",
