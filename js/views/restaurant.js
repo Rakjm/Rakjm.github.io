@@ -1,3 +1,4 @@
+import { itemsHtml } from "../items.js";
 import { STORES, DEMO_STATS } from "../data/demo.js";
 import { T } from "../i18n.js";
 import { RIDER } from "../services/location.js";
@@ -24,13 +25,7 @@ export function renderRestaurant() {
       ? ml
           .map(
             o =>
-              `<div class="card"><div class="row" style="padding:0"><b>${T("Order")} #${o.id}</b><span class="badge ${o.status}">${T(STATUS_LABELS[o.status])}</span></div><div style="color:var(--muted);font-size:14px;margin-top:6px">${Object.keys(
-                o.items,
-              )
-                .map(n => o.items[n] + "× " + esc(n))
-                .join(
-                  ", ",
-                )}<br>${esc(o.addr)} · ${eur(o.total)}${o.note ? `<br>📝 ${esc(o.note)}` : ""}</div>${orderActions(o)}${NEXT[o.status] ? `<button class="sm" data-o="${o.id}">${T(NEXT[o.status])}</button>` : ""}</div>`,
+              `<div class="card"><div class="row" style="padding:0"><b>${T("Order")} #${o.id}</b><span class="badge ${o.status}">${T(STATUS_LABELS[o.status])}</span></div><div style="color:var(--muted);font-size:14px;margin-top:6px">${itemsHtml(o.items)}<br>${esc(o.addr)} · ${eur(o.total)}${o.note ? `<br>📝 ${esc(o.note)}` : ""}</div>${orderActions(o)}${NEXT[o.status] ? `<button class="sm" data-o="${o.id}">${T(NEXT[o.status])}</button>` : ""}</div>`,
           )
           .join("")
       : Object.keys(state.menu)
@@ -54,12 +49,12 @@ function orderActions(o) {
   if (o.status == "new")
     return (
       w +
-      `<div class="seg" style="margin-top:10px">${[10, 20, 30].map(m => `<button data-acc="${o.id}:${m}">${T("Accept")} · ${m} min</button>`).join("")}</div><div class="seg" style="margin-top:8px">${["Too busy", "Item unavailable", "Closing soon"].map(r => `<button data-dec="${o.id}:${r}">✕ ${T(r)}</button>`).join("")}</div>`
+      `<label>${T("Accept, ready in")}</label><div class="trio">${[10, 20, 30].map(m => `<button data-acc="${o.id}:${m}">${m} min</button>`).join("")}</div><details class="dec"><summary>${T("Decline")}</summary><div class="seg">${["Too busy", "Item unavailable", "Closing soon"].map(r => `<button data-dec="${o.id}:${r}">✕ ${T(r)}</button>`).join("")}</div></details>`
     );
   if (o.status == "ready" && o.mode == "pickup")
     return `<button class="sm" data-hand="${o.id}">${T("Handed to customer")}</button>`;
   if (o.mode != "pickup" && (o.status == "preparing" || o.status == "ready"))
-    return `<div class="mut">🛵 ${o.rider ? T("Rider {0} accepted your order.", esc(RIDER.name)) : T("Waiting for a rider")}</div>`;
+    return `<div class="mut">🛵 ${o.rider ? T("Rider {0} is assigned", esc(RIDER.name)) : T("Waiting for a rider")}</div>`;
   return "";
 }
 function refresh() {
@@ -97,4 +92,8 @@ export const restaurantClicks = {
 export function onMenuChange(t) {
   if (t.dataset.a) setAvailable(t.dataset.a, t.checked);
   if (t.dataset.pr) setPrice(t.dataset.pr, +t.value || 0);
+}
+// Rifà la vista quando cambia qualcosa in un'altra scheda, senza interrompere chi scrive un prezzo.
+export function syncRestaurant() {
+  if (!$("#rbody").contains(document.activeElement)) renderRestaurant();
 }

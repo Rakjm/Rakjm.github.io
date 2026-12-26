@@ -14,6 +14,7 @@ const NEEDS = {
   done: "customer",
   mine: "customer",
   loc: "customer",
+  opts: "customer",
 };
 export function show(id, on) {
   if (on && NEEDS[id] && NEEDS[id] !== state.role) return;

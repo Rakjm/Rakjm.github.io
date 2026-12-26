@@ -1,6 +1,7 @@
+import { optionsText, parseItem } from "../items.js";
 import { STORES } from "../data/demo.js";
 import { T } from "../i18n.js";
-import { addToHistory, createOrder } from "../services/orders.js";
+import { addToHistory, createOrder, isFirstOrder } from "../services/orders.js";
 import { isOpen, price } from "../services/stores.js";
 import { cart, state } from "../state.js";
 import { $, eur, show, esc } from "../ui.js";
@@ -13,7 +14,7 @@ export function totals() {
     st += cart[n] * price(n);
     c += cart[n];
   }
-  const fee = state.mode == "pickup" || st >= state.freeFrom || !c ? 0 : state.fee,
+  const fee = state.mode == "pickup" || st >= state.freeFrom || !c || isFirstOrder() ? 0 : state.fee,
     disc = state.promo ? +(st * 0.1).toFixed(2) : 0,
     tip = state.mode == "pickup" ? 0 : state.tip;
   return { st, c, fee, disc, tip };
@@ -24,7 +25,7 @@ export function renderCart() {
   $("#lines").innerHTML = Object.keys(cart)
     .map(
       n =>
-        `<div class="item" style="align-items:center"><div><h3 style="font-size:16px">${esc(n)}</h3><span class="price">${eur(price(n) * cart[n])}</span></div><div class="qty"><button data-m="${esc(n)}" aria-label="${T("Remove one")} ${esc(n)}">−</button><span>${cart[n]}</span><button data-p="${esc(n)}" aria-label="${T("Add one")} ${esc(n)}">+</button></div></div>`,
+        `<div class="item" style="align-items:center"><div><h3 style="font-size:16px">${esc(parseItem(n).name)}</h3>${optionsText(n) ? `<p>${esc(optionsText(n))}</p>` : ""}<span class="price">${eur(price(n) * cart[n])}</span></div><div class="qty"><button data-m="${esc(n)}" aria-label="${T("Remove one")} ${esc(parseItem(n).name)}">−</button><span>${cart[n]}</span><button data-p="${esc(n)}" aria-label="${T("Add one")} ${esc(parseItem(n).name)}">+</button></div></div>`,
     )
     .join("");
   $("#st").textContent = eur(t.st);
@@ -38,9 +39,11 @@ export function renderCart() {
   $("#hint").textContent =
     need > 0
       ? T("Add {0} more to reach the minimum order.", eur(need))
-      : free > 0
+      : free > 0 && !isFirstOrder() && state.mode != "pickup"
         ? T("Add {0} more for free delivery.", eur(free))
-        : T("You get free delivery.");
+        : state.mode == "pickup"
+          ? T("Pickup at the restaurant")
+          : T("You get free delivery.");
   $("#pay").disabled = false;
   if (!t.c) show("cart", false);
 }
@@ -57,7 +60,7 @@ function paintCartExtras(t) {
   $("#tips").innerHTML = [0, 1, 2, 3]
     .map(v => `<button data-tip="${v}" aria-pressed="${v == state.tip}">${v ? eur(v) : T("No tip")}</button>`)
     .join("");
-  $("#promo").placeholder = T("Promo code") + " (WELCOME10)";
+  $("#promo").placeholder = T("Promo code");
   document.querySelectorAll("[data-pm]").forEach(b => b.setAttribute("aria-pressed", b.dataset.pm == state.payment));
 }
 export function clearCart() {

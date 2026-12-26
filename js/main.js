@@ -1,15 +1,22 @@
 // Avvio dell'app e gestione degli eventi.
 // Ogni vista esporta una mappa di click: "#id" per un pulsante preciso, altrimenti il nome dell'attributo data-.
 import { T, saveLang, savedLang, translatePage } from "./i18n.js";
-import { state } from "./state.js";
+import { STORES } from "./data/demo.js";
+import { alertUser } from "./notify.js";
+import { storage } from "./services/auth.js";
+import { RIDER } from "./services/location.js";
+import { orders } from "./services/orders.js";
+import { loadShared, onRemoteChange } from "./services/sync.js";
+import { favourites, state } from "./state.js";
+import { optionsClicks, renderOptions } from "./views/options.js";
 import { $ } from "./ui.js";
 import { addressClicks, searchAddr } from "./views/address.js";
 import { authClicks, authLabel, authSubmit, greet, startAuth } from "./views/auth.js";
 import { cartClicks, renderCart } from "./views/cart.js";
 import { historyClicks, renderHistory } from "./views/history.js";
 import { homeClicks, renderHome, setSearch, setSort } from "./views/home.js";
-import { onMenuChange, renderRestaurant, restaurantClicks } from "./views/restaurant.js";
-import { renderRider, riderClicks, tick } from "./views/rider.js";
+import { onMenuChange, renderRestaurant, restaurantClicks, syncRestaurant } from "./views/restaurant.js";
+import { openJobs, renderRider, riderClicks, tick } from "./views/rider.js";
 import { renderStore, renderStoreHeader, storeClicks } from "./views/store.js";
 import { renderTracking, trackingClicks } from "./views/tracking.js";
 
@@ -17,6 +24,7 @@ const CLICKS = {
   ...homeClicks,
   ...storeClicks,
   ...cartClicks,
+  ...optionsClicks,
   ...historyClicks,
   ...trackingClicks,
   ...restaurantClicks,
@@ -50,6 +58,7 @@ function setLang(l) {
   renderStore();
   renderRestaurant();
   renderCart();
+  renderOptions();
   renderTracking();
   renderStoreHeader();
   renderHome();
@@ -61,6 +70,29 @@ function setLang(l) {
   if (state.user && state.role == "customer") greet();
 }
 
+// Modifiche arrivate da un'altra scheda: ridisegna la vista del ruolo attivo e avvisa delle novità.
+const newOrders = () =>
+  orders.filter(o => o.status == "new" && state.role == "restaurant" && STORES[o.s] == state.store).map(o => o.id);
+const newJobs = () => (state.role == "rider" && RIDER.online ? openJobs().map(o => o.id) : []);
+const toHandle = () => [...newOrders(), ...newJobs()];
+onRemoteChange(toHandle, before => {
+  const fresh = toHandle().find(id => !before.includes(id));
+  if (state.role == "restaurant") {
+    syncRestaurant();
+    if (fresh) alertUser(T("New order") + " #" + fresh);
+  } else if (state.role == "rider") {
+    renderRider();
+    if (fresh) alertUser(T("New delivery available") + " #" + fresh);
+  } else if (state.role == "customer") {
+    renderTracking();
+    renderHome();
+    renderStore();
+    if (!$("#cart").hidden) renderCart();
+  }
+});
+
+storage.get("yd_fav", []).forEach(i => favourites.add(i));
+loadShared();
 setLang(savedLang());
 startAuth();
 setInterval(tick, 1000);

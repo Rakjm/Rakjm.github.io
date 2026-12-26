@@ -1,4 +1,6 @@
-import { EMOJI, STORES } from "../data/demo.js";
+import { parseItem } from "../items.js";
+import { openOptions } from "./options.js";
+import { EMOJI, OPTIONS, STORES } from "../data/demo.js";
 import { T } from "../i18n.js";
 import { soldOut } from "../services/stores.js";
 import { cart, state } from "../state.js";
@@ -13,7 +15,7 @@ export function renderStore() {
     .join("");
   $("#list").innerHTML = state.menu[tab]
     .map(([n, d, p]) => {
-      const q = cart[n] || 0;
+      const q = variants(n).reduce((a, k) => a + cart[k], 0);
       if (soldOut.has(n))
         return `<div class="item off"><div><h3>${esc(n)}</h3><p>${esc(T(d))}</p><span class="price">${T("Sold out today")}</span></div></div>`;
       return (
@@ -22,8 +24,8 @@ export function renderStore() {
         (EMOJI[n] || state.store.e) +
         "</div>" +
         (q
-          ? `<div class="qty"><button data-m="${esc(n)}" aria-label="${T("Remove one")} ${esc(n)}">−</button><span>${q}</span><button data-p="${esc(n)}" aria-label="${T("Add one")} ${esc(n)}">+</button></div>`
-          : `<button class="add" data-p="${esc(n)}" aria-label="${T("Add")} ${esc(n)}">+</button>`) +
+          ? `<div class="qty"><button data-less="${esc(n)}" aria-label="${T("Remove one")} ${esc(n)}">−</button><span>${q}</span><button data-add="${esc(n)}" aria-label="${T("Add one")} ${esc(n)}">+</button></div>`
+          : `<button class="add" data-add="${esc(n)}" aria-label="${T("Add")} ${esc(n)}">+</button>`) +
         `</div></div>`
       );
     })
@@ -59,13 +61,17 @@ export function openStore(i) {
   renderStore();
   scrollTo(0, 0);
 }
-function changeQty(n, by) {
+// Voci del carrello dello stesso piatto, con qualunque opzione.
+const variants = name => Object.keys(cart).filter(k => parseItem(k).name == name);
+export function changeQty(n, by) {
   cart[n] = (cart[n] || 0) + by;
   if (cart[n] <= 0) delete cart[n];
   renderStore();
   if (!$("#cart").hidden) renderCart();
 }
 export const storeClicks = {
+  add: t => (OPTIONS[t.dataset.add] ? openOptions(t.dataset.add) : changeQty(t.dataset.add, 1)),
+  less: t => changeQty(variants(t.dataset.less).at(-1), -1),
   t: t => {
     tab = t.dataset.t;
     renderStore();

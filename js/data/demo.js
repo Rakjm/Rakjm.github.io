@@ -153,6 +153,46 @@ export const EMOJI = {
   Stroopwafels: "🍪",
 };
 
+const BURGER = [
+  ["No onion", 0],
+  ["No pickles", 0],
+  ["Extra cheese", 1],
+  ["Bacon", 1.5],
+];
+const PIZZA = [
+  ["Extra mozzarella", 1.5],
+  ["Extra spicy", 0],
+  ["Gluten-free base", 2],
+];
+// Opzioni per piatto: [testo inglese, sovrapprezzo]
+export const OPTIONS = {
+  "Haring broodje": [
+    ["No onion", 0],
+    ["No pickles", 0],
+  ],
+  "Boerenkool stamppot": [
+    ["Vegetarian sausage", 0],
+    ["Extra gravy", 1],
+  ],
+  "Nasi goreng speciaal": [
+    ["No onion", 0],
+    ["Extra spicy", 0],
+    ["Extra satay", 2.5],
+  ],
+  "Kipsaté met pindasaus": [
+    ["Extra spicy", 0],
+    ["Extra peanut sauce", 1],
+  ],
+  "Classic Burger": BURGER,
+  Cheeseburger: BURGER,
+  "Double Beef": BURGER,
+  "Crispy Chicken": BURGER,
+  Margherita: PIZZA,
+  Salame: PIZZA,
+  "Quattro Formaggi": PIZZA,
+  Diavola: PIZZA,
+};
+
 export const INVITES = { "CAFE-2026": ["restaurant", 0], "PIZZA-2026": ["restaurant", 2], "RIDER-2026": ["rider"] };
 export const DEMO_USERS = [
   ["Demo customer", "cliente@demo.nl", "customer"],

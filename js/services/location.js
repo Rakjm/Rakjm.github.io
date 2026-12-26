@@ -1,16 +1,24 @@
 // Posizione del rider.
-export const RIDER = { name: "Daan", online: false, ll: null };
+import { mutate, share } from "./sync.js";
+
+export const RIDER = { name: "Daan", online: false, ll: null, live: false };
+share(
+  "rider",
+  () => RIDER,
+  v => Object.assign(RIDER, v),
+);
+export const updateRider = values => mutate(() => Object.assign(RIDER, values));
 
 let watchId = null;
 export function stopTracking() {
-  navigator.geolocation.clearWatch(watchId);
-  RIDER.live = false;
+  if (watchId !== null) navigator.geolocation.clearWatch(watchId);
+  watchId = null;
+  updateRider({ live: false });
 }
 export function startTracking(onMove, onError) {
   watchId = navigator.geolocation.watchPosition(
     p => {
-      RIDER.ll = [p.coords.latitude, p.coords.longitude];
-      RIDER.live = true;
+      updateRider({ ll: [p.coords.latitude, p.coords.longitude], live: true });
       onMove();
     },
     er => {
@@ -20,3 +28,7 @@ export function startTracking(onMove, onError) {
     { enableHighAccuracy: true, maximumAge: 2000, timeout: 15000 },
   );
 }
+// Se il rider chiude la pagina, il cliente non deve restare fermo sull'ultima posizione.
+addEventListener("pagehide", () => {
+  if (watchId !== null) stopTracking();
+});

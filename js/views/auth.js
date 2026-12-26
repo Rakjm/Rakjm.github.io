@@ -1,8 +1,9 @@
+import { resetDemo } from "../services/sync.js";
 import { STORES } from "../data/demo.js";
 import { T } from "../i18n.js";
 import { loadSession, saveSession, signIn, signUp } from "../services/auth.js";
-import { RIDER, stopTracking } from "../services/location.js";
-import { orders } from "../services/orders.js";
+import { stopTracking, updateRider } from "../services/location.js";
+import { followedOrders, isFinal } from "../services/orders.js";
 import { state } from "../state.js";
 import { $, setPressed, show } from "../ui.js";
 import { clearCart } from "./cart.js";
@@ -56,7 +57,7 @@ function enter(u) {
   document.body.style.overflow = "";
   if (state.role == "customer") {
     greet();
-    state.order = orders.find(o => o.u == u.e && !["delivered", "rejected"].includes(o.status)) || null;
+    state.order = followedOrders().find(o => !isFinal(o)) || null;
     showHome();
     if (state.order) {
       show("done", true);
@@ -68,14 +69,17 @@ function enter(u) {
     renderRestaurant();
     show("rest", true);
   } else {
-    RIDER.name = u.n.split(" ")[0];
+    stopTracking(); // dopo un ricaricamento il GPS non è più attivo
+    updateRider({ name: u.n.split(" ")[0] });
     renderRider();
     show("rider", true);
   }
 }
 function logout() {
-  if (RIDER.live) stopTracking();
-  RIDER.online = false;
+  if (state.role == "rider") {
+    stopTracking();
+    updateRider({ online: false });
+  }
   state.user = null;
   state.role = null;
   state.order = null;
@@ -108,5 +112,6 @@ export const authClicks = {
     $("#fc").hidden = authRole == "customer";
   },
   "#asubmit": authSubmit,
+  "#reset": resetDemo,
   logout,
 };

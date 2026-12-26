@@ -1,7 +1,7 @@
 // Account salvati nel browser: solo per la demo, nessuna sicurezza reale.
 import { DEMO_PASSWORD, DEMO_USERS, INVITES } from "../data/demo.js";
 
-const storage = {
+export const storage = {
   get(k, d) {
     try {
       return JSON.parse(localStorage.getItem(k)) || d;
@@ -40,18 +40,30 @@ export async function loadSession() {
     for (const [n, e, r, st] of DEMO_USERS) users.push(await makeUser(n, e, r, st, DEMO_PASSWORD));
     storage.set("yd_users", users);
   }
-  const s = storage.get("yd_session", null);
+  // La sessione della scheda ha la precedenza: due schede possono avere ruoli diversi.
+  let s = null;
+  try {
+    s = sessionStorage.getItem("yd_session");
+  } catch (e) {}
+  s ??= storage.get("yd_session", null);
   return s && users.find(x => x.e == s);
 }
-export const saveSession = email => storage.set("yd_session", email);
+export function saveSession(email) {
+  try {
+    sessionStorage.setItem("yd_session", email || "");
+  } catch (e) {}
+  storage.set("yd_session", email);
+}
 // signIn e signUp restituiscono {user} oppure {error}, con il testo inglese da tradurre.
 export async function signIn(email, password) {
+  users = storage.get("yd_users", users);
   const u = users.find(x => x.e == email);
   return !u || u.h !== (await hashPw(password, u.salt)) ? { error: "Wrong email or password." } : { user: u };
 }
 export async function signUp({ name, email, password, role, code }) {
   if (!name) return { error: "Enter your name." };
   if (password.length < 8) return { error: "Use a password of at least 8 characters." };
+  users = storage.get("yd_users", users);
   if (users.some(x => x.e == email)) return { error: "This email is already registered." };
   let st;
   if (role != "customer") {

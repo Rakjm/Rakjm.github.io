@@ -19,13 +19,14 @@
   <div class="hbar"><button class="addr" data-loc id="addrtxt">📍 Prinsengracht 123</button><span class="hr"><select class="langsel" aria-label="Language"><option value="en">EN</option><option value="it">IT</option><option value="nl">NL</option><option value="de">DE</option></select></span></div>
   <div class="row2"><div class="seg" role="group"><button data-mode="delivery" aria-pressed="true">Delivery</button><button data-mode="pickup" aria-pressed="false">Pickup</button></div><button class="mini" data-orders>My orders</button></div>
   <div class="row2"><span id="whoami" style="font-weight:800"></span><button class="mini" data-logout>Log out</button></div>
-  <button class="cta" id="testo" style="margin:0 0 16px"><span>⚡ Quick test order (no payment)</span></button>
+  <div id="active"></div>
   <h2 class="hl">What would you like to order?</h2>
   <input id="q" type="search" aria-label="Search" placeholder="Search restaurants and stores">
-  <div class="promo">🛵 <b>Free delivery on your first order</b></div>
+  <div class="promo" id="promobox"></div>
   <div class="chips" id="chips"></div>
   <div class="sechead"><h2 class="sec">Stores near you</h2><select id="sort" aria-label="Sort by"></select></div>
   <div id="stores"></div>
+  <button class="cta" id="testo" style="margin:8px 0 16px"><span>⚡ Quick test order (no payment)</span></button>
 </div>
 <div class="app" hidden>
   <header class="hero">
@@ -68,13 +69,22 @@
   <button class="cta" id="pay"><span>Place order</span><span id="pt"></span></button>
 </div></section>
 
+<section class="sheet" id="opts" hidden><div class="in">
+  <button class="back" data-xclose>‹ Back to menu</button>
+  <h2 id="oname"></h2>
+  <p style="margin:0 0 12px;color:var(--muted)">Make it your way</p>
+  <div id="olist"></div>
+  <button class="cta" id="oadd"></button>
+</div></section>
+
 <section class="sheet" id="done" hidden><div class="in">
-  <h2>Order placed</h2>
+  <button class="back" data-dclose>‹ All stores</button>
+  <h2><span>Order</span> <span id="onum"></span></h2>
   <p id="eta" style="margin:0;color:var(--muted)">Estimated arrival in 30–40 minutes.</p>
   <ol class="steps" id="steps"></ol>
   <div id="trk"></div>
   <div id="rate" hidden><h3>Rate your order</h3><div id="stars"></div><p id="rmsg"></p></div>
-  <p class="note">Demo: log out and sign in as the restaurant (ristorante@demo.nl) to accept this order.</p>
+  <p class="note">Demo: open the app in a second tab and sign in as the restaurant (ristorante@demo.nl) to accept this order.</p>
   <button class="cta" id="again"><span>Start a new order</span></button>
 </div></section>
 
@@ -122,9 +132,11 @@
   <p id="aerr" style="color:#B4412F;font-weight:800"></p>
   <button class="cta" id="asubmit"><span>Log in</span></button>
   <p class="note">Demo accounts, password demo1234:<br>cliente@demo.nl · ristorante@demo.nl · rider@demo.nl</p>
+  <button class="mini" id="reset" style="margin-bottom:14px">Reset demo data</button>
   <label class="lang" style="color:var(--ink)"><span aria-hidden="true">🌐</span><select class="langsel" aria-label="Language" style="color:var(--ink);background:var(--surface);border:2px solid var(--line)"><option value="en">English</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="de">Deutsch</option></select></label>
 </div></section>
 
+<div id="toast" role="status" hidden></div>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>

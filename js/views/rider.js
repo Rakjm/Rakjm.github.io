@@ -1,12 +1,15 @@
 import { STORES } from "../data/demo.js";
 import { distanceKm, etaMin, gpsErr, mapSVG, riderPos, storeLatLng } from "../geo.js";
 import { T } from "../i18n.js";
-import { RIDER, startTracking, stopTracking } from "../services/location.js";
+import { RIDER, startTracking, stopTracking, updateRider } from "../services/location.js";
 import { deliver, orders, pickUp, simulateRide, takeJob } from "../services/orders.js";
 import { $, eur, esc } from "../ui.js";
 import { renderTracking } from "./tracking.js";
 
 let gpsError = "";
+
+export const openJobs = () =>
+  orders.filter(o => ["preparing", "ready"].includes(o.status) && !o.rider && o.mode != "pickup");
 
 export function renderRider() {
   const b = $("#rbody2");
@@ -37,7 +40,7 @@ export function renderRider() {
     b.innerHTML = `<div class="card"><b>#${j.id} · ${esc(R.n)}</b><div class="mut">${T("Pickup")}: ${esc(R.n)}${st == "ontheway" ? "" : " · " + km.toFixed(1) + " km"}<br>${T("Drop-off")}: ${esc(j.addr)}<br>${T("Earnings")} ${eur(3 + (j.tip || 0))}</div></div>${mapSVG(j)}<div style="margin-top:14px">${btn}</div>`;
     return;
   }
-  const of = orders.filter(o => ["preparing", "ready"].includes(o.status) && !o.rider && o.mode != "pickup");
+  const of = openJobs();
   b.innerHTML = of.length
     ? of
         .map(o => {
@@ -58,7 +61,7 @@ function toggleLive() {
     refresh();
     return;
   }
-  RIDER.online = true;
+  updateRider({ online: true });
   if (!navigator.geolocation || !window.isSecureContext) {
     gpsError = gpsErr();
     renderRider();
@@ -85,7 +88,7 @@ export function tick() {
 }
 export const riderClicks = {
   "#ronline": () => {
-    RIDER.online = !RIDER.online;
+    updateRider({ online: !RIDER.online });
     renderRider();
   },
   "#rgps": toggleLive,
