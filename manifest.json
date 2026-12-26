@@ -1,21 +1,41 @@
 {
  "id": "/",
- "name": "Café De Gevel – Delivery",
- "short_name": "De Gevel",
- "description": "Order food delivery from Café De Gevel, Amsterdam",
+ "name": "Yalla Delivery",
+ "short_name": "Yalla",
+ "description": "Order food and groceries delivery in Amsterdam",
  "start_url": "/",
  "scope": "/",
  "display": "standalone",
- "display_override": ["standalone"],
+ "display_override": [
+  "standalone"
+ ],
  "orientation": "portrait",
  "lang": "en",
  "dir": "ltr",
- "categories": ["food", "shopping"],
+ "categories": [
+  "food",
+  "shopping"
+ ],
  "background_color": "#EBEFEC",
  "theme_color": "#B4412F",
  "icons": [
-  {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-  {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-  {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  {
+   "src": "/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
  ]
 }
