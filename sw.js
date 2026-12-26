@@ -1,5 +1,5 @@
 // Aumentare la versione a ogni rilascio. Ogni file nuovo va aggiunto a FILES.
-const CACHE = "gevel-v19";
+const CACHE = "gevel-v20";
 const FILES = [
   "./",
   "index.html",
@@ -7,6 +7,7 @@ const FILES = [
   "manifest.json",
   "icon-192.png",
   "icon-512.png",
+  "icon-maskable-512.png",
   "css/app.css",
   "js/data/demo.js",
   "js/data/translations.js",
@@ -22,7 +23,9 @@ const FILES = [
   "js/services/sync.js",
   "js/state.js",
   "js/ui.js",
+  "js/views/account.js",
   "js/views/address.js",
+  "js/views/art.js",
   "js/views/auth.js",
   "js/views/cart.js",
   "js/views/history.js",

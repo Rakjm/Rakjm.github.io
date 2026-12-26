@@ -3,7 +3,7 @@ const { run } = require("./setup.cjs"), assert = require("assert");
 run(async ({ ctx, url }) => {
   const errors = [];
   // Tre schede insieme: cliente, ristorante e rider si aggiornano a vicenda. Un cliente nuovo non paga la consegna.
-  const tab = async who => { const t = await ctx.newPage(); t.on("pageerror", e => errors.push(e.message)); await t.goto(url); await t.waitForFunction(() => localStorage.yd_users); await t.waitForTimeout(100); if (!(await t.locator("#auth").isVisible())) await t.locator("[data-logout]:visible").click(); if (who) { await t.fill("#ae", who + "@demo.nl"); await t.fill("#ap", "demo1234"); await t.click("#asubmit"); } return t; };
+  const tab = async who => { const t = await ctx.newPage(); t.on("pageerror", e => errors.push(e.message)); await t.goto(url); await t.waitForFunction(() => localStorage.yd_users); await t.waitForTimeout(100); if (!(await t.locator("#auth").isVisible())) { if (await t.locator("#nav").isVisible()) await t.click('#nav [data-nav="account"]'); await t.locator("[data-logout]:visible").click(); } if (who) { await t.fill("#ae", who + "@demo.nl"); await t.fill("#ap", "demo1234"); await t.click("#asubmit"); } return t; };
   const C = await tab(), R = await tab("ristorante"); await R.waitForSelector("#rest:visible"); const D = await tab("rider"); await D.waitForSelector("#rider:visible"); await D.click("#ronline");
   await C.click('[data-atab="reg"]'); await C.fill("#an", "Nora"); await C.fill("#ae", "nora@demo.nl"); await C.fill("#ap", "demo1234"); await C.click("#asubmit"); await C.waitForSelector("#home:visible");
   assert.match(await C.innerText("#promobox"), /Free delivery/);

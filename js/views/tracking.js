@@ -2,9 +2,21 @@ import { showHome } from "./home.js";
 import { etaMin, mapSVG } from "../geo.js";
 import { T } from "../i18n.js";
 import { RIDER } from "../services/location.js";
-import { STATUSES, STEPS, closeOrder, createOrder, followedOrders, isFinal, rateOrder } from "../services/orders.js";
+import {
+  STATUSES,
+  STATUS_ICONS,
+  STEPS,
+  closeOrder,
+  createOrder,
+  followedOrders,
+  isFinal,
+  rateOrder,
+} from "../services/orders.js";
 import { state } from "../state.js";
-import { $, show } from "../ui.js";
+import { STORES } from "../data/demo.js";
+import { itemsHtml } from "../items.js";
+import { $, esc, eur, show } from "../ui.js";
+import { cover } from "./art.js";
 import { clearCart } from "./cart.js";
 import { renderStore } from "./store.js";
 
@@ -16,9 +28,11 @@ export function renderTracking() {
     ? ""
     : STEPS.map((s, k) => `<li class="${k < i || i == 4 ? "done" : k == i ? "now" : ""}">${T(s)}</li>`).join("");
   $("#onum").textContent = "#" + state.order.id;
-  $("#semoji").textContent = rj ? "😕" : ["🧾", "👨‍🍳", "🛍️", "🛵", "🎉"][i];
-  $("#sbar").style.width = (rj ? 0 : (i + 1) * 20) + "%";
-  $("#status").className = "status " + state.order.status;
+  $("#semoji").textContent = STATUS_ICONS[state.order.status];
+  $("#parts").innerHTML = STEPS.map(
+    (_, k) => `<i class="${!rj && k <= i ? "on" : ""}${k == i && i < 4 ? " live" : ""}"></i>`,
+  ).join("");
+  $("#status").className = "card status " + state.order.status;
   $("#eta").textContent = rj
     ? T("Your order was declined: {0}.", T(state.order.reason || "Too busy"))
     : i == 4
@@ -34,7 +48,11 @@ export function renderTracking() {
               : i == 2 && state.order.mode == "pickup"
                 ? T("Your order is ready to collect.")
                 : T("Waiting for a rider");
-  $("#trk").innerHTML = !rj && state.order.mode != "pickup" && i >= 1 ? mapSVG(state.order) : "";
+  $("#steps").hidden = rj;
+  $("#trk").innerHTML =
+    !rj && state.order.mode != "pickup" && i >= 1 ? mapSVG(state.order) : cover(STORES[state.order.s]);
+  $("#osum").innerHTML =
+    `<h3>${esc(STORES[state.order.s].n)}</h3><p>${itemsHtml(state.order.items)}</p><p class="mut">${state.order.mode == "pickup" ? T("Pickup at the restaurant") : esc(state.order.addr)}</p><div class="row total"><span>${T("Total")}</span><span>${eur(state.order.total)}</span></div>`;
   $("#rate").hidden = i != 4;
   $("#stars").innerHTML = [1, 2, 3, 4, 5]
     .map(
@@ -61,6 +79,7 @@ function quickOrder() {
       tip: 0,
       mode: "delivery",
     });
+    show("account", false);
     show("done", true);
     renderTracking();
   };

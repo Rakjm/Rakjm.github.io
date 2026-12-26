@@ -5,7 +5,7 @@
 <title>Yalla Delivery</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#FFF7E6">
+<meta name="theme-color" content="#17130F">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Yalla">
@@ -14,75 +14,94 @@
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
+<svg hidden><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8.500a.5.5 0 0 1-.5.5H15v-6H9v6H4.500a.5.5 0 0 1-.5-.5z"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.500 20c.8-4 3.700-6 7.500-6s6.700 2 7.500 6"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20S4 15 4 9.300A4.300 4.300 0 0 1 12 7a4.300 4.300 0 0 1 8 2.300C20 15 12 20 12 20z"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900-5.200-2.800-5.200 2.800 1-5.900L3.500 9.700l5.900-.8z"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/></symbol><symbol id="i-bike" viewBox="0 0 24 24"><circle cx="6" cy="16.500" r="3.500"/><circle cx="18" cy="16.500" r="3.500"/><path d="M6 16.500l3.500-7h5l3.500 7M9.500 9.500l3 7M14 6h2.500"/></symbol><symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12.500H6z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></symbol></svg>
 <div id="home" class="wrap">
-  <div class="brand"><svg class="lg" viewBox="0 0 64 64" aria-hidden="true"><rect x="3" y="3" width="58" height="58" rx="16" fill="#FFD23F" stroke="#17130F" stroke-width="4"/><path d="M16 50V30h5v-5h5v-5h12v5h5v5h5v20z" fill="#17130F"/><rect x="25" y="30" width="6" height="6" rx="1" fill="#FFD23F"/><rect x="35" y="30" width="6" height="6" rx="1" fill="#FFD23F"/><rect x="29" y="41" width="8" height="9" rx="4" fill="#FFD23F"/></svg><div class="bt"><b>yalla</b><small>DELIVERY</small></div><span class="hr"><select class="langsel" aria-label="Language"><option value="en">EN</option><option value="it">IT</option><option value="nl">NL</option><option value="de">DE</option></select><button class="mini" data-logout>Log out</button></span></div>
-  <div class="hbar"><button class="addr" data-loc id="addrtxt">📍 Prinsengracht 123</button><button class="mini" data-orders>My orders</button></div>
-  <div class="row2"><div class="seg" role="group"><button data-mode="delivery" aria-pressed="true">Delivery</button><button data-mode="pickup" aria-pressed="false">Pickup</button></div></div>
+  <header class="top">
+    <svg class="lg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="17" fill="#FFD23F"/><path d="M18.5 14.5V21c0 8 5.7 12.5 13.5 12.5S45.5 29 45.5 21v-6.5M45.5 21v11.5c0 11-6 17.5-14.5 17.5-5 0-9-1.8-12-5.2" fill="none" stroke="#17130F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <button class="where" data-loc><small>Deliver to</small><b><span id="addrtxt">Prinsengracht 123</span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></b></button>
+  </header>
+  <div class="greet"><p id="whoami"></p><div class="switch" role="group"><button data-mode="delivery" aria-pressed="true">Delivery</button><button data-mode="pickup" aria-pressed="false">Pickup</button></div></div>
+  <h1 class="hl">What would you like to order?</h1>
+  <div class="find"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" aria-label="Search" placeholder="Search restaurants and stores"></div>
   <div id="active"></div>
-  <p id="whoami"></p>
-  <h2 class="hl">What would you like to order?</h2>
-  <input id="q" type="search" aria-label="Search" placeholder="Search restaurants and stores">
-  <div class="promo" id="promobox"></div>
-  <div class="chips" id="chips"></div>
+  <div class="cats" id="chips"></div>
+  <div id="extra">
+    <div class="rail promos"><div class="promo"><span id="promobox"></span><em aria-hidden="true">🎁</em></div><button class="promo alt" data-mode="pickup"><span><b>Pickup is always free</b><small>No delivery fee when you collect it yourself.</small></span><em aria-hidden="true">🛍️</em></button></div>
+    <h2 class="sec">Fastest near you</h2><div class="rail" id="fast"></div>
+    <h2 class="sec">Dishes to try</h2><div class="rail" id="dishes"></div>
+  </div>
   <div class="sechead"><h2 class="sec">Stores near you</h2><select id="sort" aria-label="Sort by"></select></div>
   <div id="stores"></div>
-  <button class="cta" id="testo" style="margin:8px 0 16px"><span>⚡ Quick test order (no payment)</span></button>
+  <footer class="foot"><p>Demo mockup. Brand names are used for illustration only, with no affiliation.</p><a href="privacy.html">Privacy policy</a></footer>
 </div>
 <div class="app" hidden>
-  <header class="hero">
-    <div class="topline"><button class="homeback" data-home>‹ All stores</button><div class="swatches" role="group" aria-label="Restaurant colour"><button class="sw" style="background:#B4412F" data-c="#B4412F" aria-pressed="true" aria-label="Brick red"></button><button class="sw" style="background:#2B4C9B" data-c="#2B4C9B" aria-pressed="false" aria-label="Delft blue"></button><button class="sw" style="background:#1F6F78" data-c="#1F6F78" aria-pressed="false" aria-label="Canal green"></button></div></div>
-    <span class="heroe" id="heroe" aria-hidden="true"></span>
-    <h1>Café De Gevel</h1>
-    <p>Dutch and Indonesian classics, Jordaan, Amsterdam</p>
-    <svg class="gables" viewBox="0 0 480 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46V30H6V24H14V18H22V12H38V18H46V24H54V30H60H66V26L90 8L114 26V30H120H126V28Q126 12 150 12Q174 12 174 28V30H180H186V24H194V18H202V12H218V18H226V24H234V30H240H246V26L270 8L294 26V30H300H306V28Q306 12 330 12Q354 12 354 28V30H360H366V24H374V18H382V12H398V18H406V24H414V30H420H426V26L450 8L474 26V30H480V46Z"/></svg>
-  </header>
-  <div class="info"><span><b>30–40 min</b> delivery</span><span>Min. order <b>€15</b></span><span>Fee <b>€2.50</b></span></div>
+  <header class="hero"><div id="cover"></div><button class="round" data-home aria-label="All stores"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></button></header>
+  <div class="storecard"><h1></h1><p id="tagline"></p><div class="info"></div><p class="alert" id="pausedmsg" hidden>The restaurant is not accepting orders right now.</p></div>
   <nav class="tabs" role="tablist" id="tabs"></nav>
   <main class="list" id="list"></main>
-  <footer class="foot"><p>Demo mockup. Brand names are used for illustration only, with no affiliation.</p><a href="privacy.html">Privacy policy</a></footer>
 </div>
 <div class="bar" hidden><button class="cta" id="open" disabled><span id="cnt">Basket is empty</span><span id="sub"></span></button></div>
 
-<section class="sheet" id="cart" hidden><div class="in">
-  <button class="back" data-close>‹ Back to menu</button>
-  <h2>Your order</h2><div id="lines"></div>
-  <div class="row"><span>Subtotal</span><span id="st"></span></div>
-  <div class="row"><span>Delivery</span><span id="fee"></span></div>
-  <div class="row" id="dr" hidden><span>Discount</span><span id="dv"></span></div>
-  <div class="row" id="tr" hidden><span>Tip</span><span id="tv"></span></div>
-  <div class="row total"><span>Total</span><span id="tt"></span></div>
-  <div class="note" id="hint"></div>
-  <div class="pin"><input id="promo" aria-label="Promo code"><button class="sm" id="applyp">Apply</button></div><small id="pmsg"></small>
-  <div id="tipbox"><label>Tip for the courier</label><div class="seg" id="tips"></div></div>
-  <label>Payment</label><div class="seg"><button data-pm="iDEAL" aria-pressed="true">iDEAL</button><button data-pm="Card" aria-pressed="false">Card</button><button data-pm="Cash" aria-pressed="false">Cash</button></div>
-  <label for="onote">Note for the restaurant</label><input id="onote">
-  <p class="note" id="pk" hidden>Pickup at the restaurant</p>
-  <div id="addrbox"><label for="addr">Delivery address</label><div class="pin"><input id="addr" value="Prinsengracht 123, 1015 DV Amsterdam" readonly><button class="sm" data-loc>Change</button></div>
-  </div><label for="when">Delivery time</label><input id="when" value="As soon as possible" readonly>
-  <p class="note">Payment by iDEAL, card or cash on delivery would be set up here.</p>
-  <button class="cta" id="pay"><span>Place order</span><span id="pt"></span></button>
+<section class="sheet page" id="mine" hidden><div class="in"><h2>My orders</h2><div id="mylist"></div></div></section>
+
+<section class="sheet page" id="account" hidden><div class="in">
+  <h2>Account</h2>
+  <div class="card who"><span class="avatar" id="avatar"></span><div><b id="acname"></b><small id="acmail"></small></div></div>
+  <div class="card rows">
+    <button class="line" data-loc><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span>Delivery address</span><svg class="i" aria-hidden="true"><use href="#i-next"/></svg></button>
+    <button class="line" data-nav="orders"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg><span>My orders</span><svg class="i" aria-hidden="true"><use href="#i-next"/></svg></button>
+    <label class="line lang"><span>Language</span><select class="langsel" aria-label="Language"><option value="en">English</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="de">Deutsch</option></select></label>
+  </div>
+  <button class="cta" id="testo"><span>⚡ Quick test order (no payment)</span></button>
+  <button class="cta plain" data-logout><span>Log out</span></button>
 </div></section>
 
-<section class="sheet" id="opts" hidden><div class="in">
-  <button class="back" data-xclose>‹ Back to menu</button>
-  <h2 id="oname"></h2>
-  <p style="margin:0 0 12px;color:var(--muted)">Make it your way</p>
+<nav id="nav" aria-label="Menu" hidden><button data-nav="home"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg><span>Home</span></button><button data-nav="orders"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg><span>Orders</span></button><button data-nav="account"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg><span>Account</span></button></nav>
+
+<section class="sheet" id="cart" hidden><div class="in">
+  <div class="shead"><button class="round" data-close aria-label="Back to menu"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></button><div><h2>Your order</h2><small id="cstore"></small></div></div>
+  <div class="card goal"><div id="hint" role="status"></div><div class="track" aria-hidden="true"><i id="gbar"></i></div></div>
+  <div class="card" id="lines"></div>
+  <div class="card">
+    <div id="addrbox"><label for="addr">Delivery address</label><div class="pin"><input id="addr" value="Prinsengracht 123, 1015 DV Amsterdam" readonly><button class="sm" data-loc>Change</button></div></div>
+    <p id="pk" hidden>Pickup at the restaurant</p>
+    <label for="when">Delivery time</label><input id="when" value="As soon as possible" readonly>
+    <label for="onote">Note for the restaurant</label><input id="onote">
+  </div>
+  <div class="card">
+    <div id="tipbox"><label>Tip for the courier</label><div class="seg" id="tips"></div></div>
+    <label>Payment</label><div class="seg"><button data-pm="iDEAL" aria-pressed="true">iDEAL</button><button data-pm="Card" aria-pressed="false">Card</button><button data-pm="Cash" aria-pressed="false">Cash</button></div>
+    <label for="promo">Promo code</label><div class="pin"><input id="promo" aria-label="Promo code"><button class="sm" id="applyp">Apply</button></div><small id="pmsg"></small>
+  </div>
+  <div class="card sums">
+    <div class="row"><span>Subtotal</span><span id="st"></span></div>
+    <div class="row"><span>Delivery</span><span id="fee"></span></div>
+    <div class="row off" id="dr" hidden><span>Discount</span><span id="dv"></span></div>
+    <div class="row" id="tr" hidden><span>Tip</span><span id="tv"></span></div>
+    <div class="row total"><span>Total</span><span id="tt"></span></div>
+  </div>
+  <p class="fine">Payment by iDEAL, card or cash on delivery would be set up here.</p>
+  <div class="stick"><button class="cta" id="pay"><span>Place order</span><span id="pt"></span></button></div>
+</div></section>
+
+<section class="sheet modal" id="opts" hidden><div class="in">
+  <div class="dish"><em id="oemoji" aria-hidden="true"></em><button class="round" data-xclose aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <h2 id="oname"></h2><p id="odesc"></p>
+  <h3>Make it your way</h3>
   <div id="olist"></div>
-  <button class="cta" id="oadd"></button>
+  <div class="stick"><button class="cta" id="oadd"></button></div>
 </div></section>
 
 <section class="sheet" id="done" hidden><div class="in">
-  <button class="back" data-dclose>‹ All stores</button>
-  <h2><span>Order</span> <span id="onum"></span></h2>
-  <div class="status" id="status"><em id="semoji" aria-hidden="true"></em><p id="eta" role="status"></p><div class="track" aria-hidden="true"><i id="sbar"></i></div></div>
-  <ol class="steps" id="steps"></ol>
   <div id="trk"></div>
-  <div id="rate" hidden><h3>Rate your order</h3><div id="stars"></div><p id="rmsg"></p></div>
-  <p class="note">Demo: tap Restaurant at the top to accept this order, then Rider to deliver it.</p>
+  <button class="round" data-dclose aria-label="All stores"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></button>
+  <div class="card status" id="status"><em id="semoji" aria-hidden="true"></em><small><span>Order</span> <span id="onum"></span></small><p id="eta" role="status"></p><div class="parts" id="parts" aria-hidden="true"></div></div>
+  <div class="card" id="rate" hidden><h3>Rate your order</h3><div id="stars"></div><p id="rmsg"></p></div>
+  <ol class="card steps" id="steps"></ol>
+  <div class="card" id="osum"></div>
+  <p class="fine">Demo: tap Restaurant at the top to accept this order, then Rider to deliver it.</p>
   <button class="cta" id="again"><span>Start a new order</span></button>
 </div></section>
-
-<section class="sheet" id="mine" hidden><div class="in"><button class="back" data-oclose>‹ Back</button><h2>My orders</h2><div id="mylist"></div></div></section>
 
 <section class="sheet" id="rest" hidden><div class="in">
   <button class="back" data-logout>Log out</button>
@@ -104,18 +123,17 @@
 </div></section>
 
 <section class="sheet" id="loc" hidden><div class="in">
-  <button class="back" data-lclose>‹ Back</button>
-  <h2>Delivery address</h2>
-  <button class="cta" id="gps"><span>📍 Use my current location</span></button>
+  <div class="shead"><button class="round" data-lclose aria-label="Back"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></button><h2>Delivery address</h2></div>
   <label for="aq">Search an address</label>
   <div class="pin"><input id="aq" type="search" autocomplete="off"><button class="sm" id="asearch">Search</button></div>
-  <p id="amsg" style="color:var(--muted);font-weight:600"></p>
+  <button class="cta plain" id="gps">📍 <span>Use my current location</span></button>
+  <p id="amsg" class="mut"></p>
   <div id="alist"></div>
   <iframe id="map" title="Map" hidden loading="lazy"></iframe>
-  <button class="cta" id="aok" style="margin-top:16px"><span>Confirm address</span></button>
+  <div class="stick"><button class="cta" id="aok"><span>Confirm address</span></button></div>
 </div></section>
 
-<section class="sheet" id="auth" style="z-index:30"><div class="welcome"><div class="in"><div class="brand"><svg class="lg" viewBox="0 0 64 64" aria-hidden="true"><rect x="3" y="3" width="58" height="58" rx="16" fill="#FFD23F" stroke="#17130F" stroke-width="4"/><path d="M16 50V30h5v-5h5v-5h12v5h5v5h5v20z" fill="#17130F"/><rect x="25" y="30" width="6" height="6" rx="1" fill="#FFD23F"/><rect x="35" y="30" width="6" height="6" rx="1" fill="#FFD23F"/><rect x="29" y="41" width="8" height="9" rx="4" fill="#FFD23F"/></svg><div class="bt"><b>yalla</b><small>DELIVERY</small></div></div><p>Amsterdam, at your door.</p></div><svg class="gables" viewBox="0 0 480 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46V30H6V24H14V18H22V12H38V18H46V24H54V30H60H66V26L90 8L114 26V30H120H126V28Q126 12 150 12Q174 12 174 28V30H180H186V24H194V18H202V12H218V18H226V24H234V30H240H246V26L270 8L294 26V30H300H306V28Q306 12 330 12Q354 12 354 28V30H360H366V24H374V18H382V12H398V18H406V24H414V30H420H426V26L450 8L474 26V30H480V46Z"/></svg></div><div class="in">
+<section class="sheet" id="auth"><div class="welcome"><div class="in"><div class="brand"><svg class="lg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="17" fill="#17130F"/><path d="M18.5 14.5V21c0 8 5.7 12.5 13.5 12.5S45.5 29 45.5 21v-6.5M45.5 21v11.5c0 11-6 17.5-14.5 17.5-5 0-9-1.8-12-5.2" fill="none" stroke="#FFD23F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="bt"><b>yalla</b><small>DELIVERY</small></div></div><p>Amsterdam, at your door.</p></div><div class="foods" aria-hidden="true"><i>🍕</i><i>🍔</i><i>🍛</i><i>🥗</i></div><svg class="gables" viewBox="0 0 480 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46V30H6V24H14V18H22V12H38V18H46V24H54V30H60H66V26L90 8L114 26V30H120H126V28Q126 12 150 12Q174 12 174 28V30H180H186V24H194V18H202V12H218V18H226V24H234V30H240H246V26L270 8L294 26V30H300H306V28Q306 12 330 12Q354 12 354 28V30H360H366V24H374V18H382V12H398V18H406V24H414V30H420H426V26L450 8L474 26V30H480V46Z"/></svg></div><div class="in">
   <div class="seg"><button data-atab="login" aria-pressed="true">Log in</button><button data-atab="reg" aria-pressed="false">Create account</button></div>
   <div id="fn" hidden><label for="an">Name</label><input id="an" autocomplete="name"></div>
   <label for="ae">Email</label><input id="ae" type="email" autocomplete="email">
@@ -125,8 +143,7 @@
   <p id="aerr" style="color:#B4412F;font-weight:800"></p>
   <button class="cta" id="asubmit"><span>Log in</span></button>
   <p class="note">Demo accounts, password demo1234:<br>cliente@demo.nl · ristorante@demo.nl · rider@demo.nl</p>
-  <button class="mini" id="reset" style="margin-bottom:14px">Reset demo data</button>
-  <label class="lang" style="color:var(--ink)"><span aria-hidden="true">🌐</span><select class="langsel" aria-label="Language" style="color:var(--ink);background:var(--surface);border:2px solid var(--line)"><option value="en">English</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="de">Deutsch</option></select></label>
+  <div class="split"><label class="lang"><select class="langsel" aria-label="Language"><option value="en">English</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="de">Deutsch</option></select></label><button class="link" id="reset">Reset demo data</button></div>
 </div></section>
 
 <nav id="demobar" aria-label="Demo"><button data-as="customer">👤 <span>Customer</span></button><button data-as="restaurant">🍲 <span>Restaurant</span><i hidden></i></button><button data-as="rider">🛵 <span>Rider</span><i hidden></i></button></nav>

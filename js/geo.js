@@ -76,7 +76,7 @@ export function mapSVG(o) {
     r = o.rider ? riderPos(o) : null,
     pts = [a, c].concat(r ? [r] : []),
     W = 340,
-    H = 220,
+    H = 230,
     pad = 34,
     k = Math.cos((a[0] * Math.PI) / 180);
   const lo = pts.map(p => p[1]),
@@ -92,7 +92,7 @@ export function mapSVG(o) {
     ],
     P = pathOf(o).map(px);
   const pin = (q, e, bg) =>
-    `<circle cx="${q[0]}" cy="${q[1]}" r="16" fill="${bg}" stroke="#17130F" stroke-width="2.5"/><text x="${q[0]}" y="${q[1] + 6}" font-size="17" text-anchor="middle">${e}</text>`;
+    `<circle cx="${q[0]}" cy="${q[1]}" r="17" fill="${bg}" stroke="#fff" stroke-width="3" class="mk"/><text x="${q[0]}" y="${q[1] + 6}" font-size="17" text-anchor="middle">${e}</text>`;
   return `<svg class="map" viewBox="0 0 ${W} ${H}" role="img" aria-label="Map">${CITY}<polyline points="${P.map(q => q.join(",")).join(" ")}" fill="none" stroke="#17130F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><polyline points="${P.map(q => q.join(",")).join(" ")}" fill="none" stroke="#FFD23F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${pin(P[0], R.e, "#fff")}${pin(P[2], "🏠", "#FF9DBB")}${r ? pin(px(r), "🛵", "#FFD23F") : ""}</svg>`;
 }
 

@@ -1,7 +1,8 @@
-import { OPTIONS } from "../data/demo.js";
+import { EMOJI, OPTIONS } from "../data/demo.js";
 import { T } from "../i18n.js";
 import { itemKey } from "../items.js";
 import { price } from "../services/stores.js";
+import { state } from "../state.js";
 import { $, esc, eur, show } from "../ui.js";
 import { changeQty } from "./store.js";
 
@@ -22,6 +23,12 @@ export function openOptions(name) {
 export function renderOptions() {
   if (!dish) return;
   $("#oname").textContent = dish;
+  $("#oemoji").textContent = EMOJI[dish] || state.store.e;
+  $("#odesc").textContent = T(
+    Object.values(state.menu)
+      .flat()
+      .find(d => d[0] == dish)?.[1] || "",
+  );
   $("#olist").innerHTML = OPTIONS[dish]
     .map(
       ([n, p]) =>

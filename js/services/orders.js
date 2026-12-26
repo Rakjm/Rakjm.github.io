@@ -17,6 +17,14 @@ export const STATUS_LABELS = {
   rejected: "Declined",
 };
 
+export const STATUS_ICONS = {
+  new: "🧾",
+  preparing: "👨‍🍳",
+  ready: "🛍️",
+  ontheway: "🛵",
+  delivered: "🎉",
+  rejected: "😕",
+};
 export const STEPS = [
   "Order received",
   "Kitchen is preparing your food",

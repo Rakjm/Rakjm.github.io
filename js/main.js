@@ -9,7 +9,8 @@ import { orders } from "./services/orders.js";
 import { loadShared, onRemoteChange } from "./services/sync.js";
 import { favourites, state } from "./state.js";
 import { optionsClicks, renderOptions } from "./views/options.js";
-import { $ } from "./ui.js";
+import { $, show } from "./ui.js";
+import { accountClicks } from "./views/account.js";
 import { addressClicks, searchAddr } from "./views/address.js";
 import { authClicks, authLabel, authSubmit, greet, startAuth } from "./views/auth.js";
 import { cartClicks, renderCart } from "./views/cart.js";
@@ -17,11 +18,12 @@ import { historyClicks, renderHistory } from "./views/history.js";
 import { homeClicks, renderHome, setSearch, setSort } from "./views/home.js";
 import { onMenuChange, renderRestaurant, restaurantClicks, syncRestaurant } from "./views/restaurant.js";
 import { openJobs, renderRider, riderClicks, tick } from "./views/rider.js";
-import { renderStore, renderStoreHeader, storeClicks } from "./views/store.js";
+import { onScroll, renderStore, renderStoreHeader, storeClicks } from "./views/store.js";
 import { renderTracking, trackingClicks } from "./views/tracking.js";
 
 const CLICKS = {
   ...homeClicks,
+  ...accountClicks,
   ...storeClicks,
   ...cartClicks,
   ...optionsClicks,
@@ -49,6 +51,9 @@ document.addEventListener("keydown", e => {
   if (e.target.id == "aq") searchAddr();
   else if (e.target.id == "ae" || e.target.id == "ap") authSubmit();
 });
+addEventListener("scroll", onScroll, { passive: true });
+// Toccare lo sfondo chiude il pannello delle opzioni.
+$("#opts").addEventListener("click", e => e.target.id == "opts" && show("opts", false));
 $("#q").addEventListener("input", e => setSearch(e.target.value));
 
 function setLang(l) {

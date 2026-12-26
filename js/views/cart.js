@@ -1,5 +1,5 @@
 import { optionsText, parseItem } from "../items.js";
-import { STORES } from "../data/demo.js";
+import { EMOJI, STORES } from "../data/demo.js";
 import { T } from "../i18n.js";
 import { addToHistory, createOrder, isFirstOrder } from "../services/orders.js";
 import { isOpen, price } from "../services/stores.js";
@@ -25,7 +25,7 @@ export function renderCart() {
   $("#lines").innerHTML = Object.keys(cart)
     .map(
       n =>
-        `<div class="item" style="align-items:center"><div><h3 style="font-size:16px">${esc(parseItem(n).name)}</h3>${optionsText(n) ? `<p>${esc(optionsText(n))}</p>` : ""}<span class="price">${eur(price(n) * cart[n])}</span></div><div class="qty"><button data-m="${esc(n)}" aria-label="${T("Remove one")} ${esc(parseItem(n).name)}">−</button><span>${cart[n]}</span><button data-p="${esc(n)}" aria-label="${T("Add one")} ${esc(parseItem(n).name)}">+</button></div></div>`,
+        `<div class="cl"><span class="thumb">${EMOJI[parseItem(n).name] || state.store.e}</span><div><h3>${esc(parseItem(n).name)}</h3>${optionsText(n) ? `<p>${esc(optionsText(n))}</p>` : ""}<span class="price">${eur(price(n) * cart[n])}</span></div><div class="qty"><button data-m="${esc(n)}" aria-label="${T("Remove one")} ${esc(parseItem(n).name)}">−</button><span>${cart[n]}</span><button data-p="${esc(n)}" aria-label="${T("Add one")} ${esc(parseItem(n).name)}">+</button></div></div>`,
     )
     .join("");
   $("#st").textContent = eur(t.st);
@@ -34,6 +34,7 @@ export function renderCart() {
   $("#tt").textContent = eur(TOT);
   $("#pt").textContent = eur(TOT);
   paintCartExtras(t);
+  $("#cstore").textContent = state.store.n;
   const need = state.minOrder - t.st,
     free = state.freeFrom - t.st;
   $("#hint").textContent =
@@ -44,6 +45,9 @@ export function renderCart() {
         : state.mode == "pickup"
           ? T("Pickup at the restaurant")
           : T("You get free delivery.");
+  const goal = need > 0 ? state.minOrder : state.freeFrom,
+    reached = need <= 0 && (free <= 0 || isFirstOrder() || state.mode == "pickup");
+  $("#gbar").style.width = (reached ? 100 : Math.min(100, (t.st / goal) * 100)) + "%";
   $("#pay").disabled = false;
   if (!t.c) show("cart", false);
 }

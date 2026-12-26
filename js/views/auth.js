@@ -45,6 +45,7 @@ function hideAll() {
   $(".app").hidden = true;
   $(".bar").hidden = true;
   $("#home").hidden = true;
+  $("#nav").hidden = true;
 }
 // Barra di prova: cambia ruolo nella stessa scheda, senza login. Da togliere prima del lancio.
 const lastUser = {};

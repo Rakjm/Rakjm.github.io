@@ -2,7 +2,7 @@ import { itemsHtml } from "../items.js";
 import { STORES, DEMO_STATS } from "../data/demo.js";
 import { T } from "../i18n.js";
 import { RIDER } from "../services/location.js";
-import { STATUS_LABELS, acceptOrder, declineOrder, deliver, markReady, orders } from "../services/orders.js";
+import { STATUS_LABELS, acceptOrder, declineOrder, deliver, isFinal, markReady, orders } from "../services/orders.js";
 import { setAvailable, setOpen, setPrice, soldOut, isOpen } from "../services/stores.js";
 import { state } from "../state.js";
 import { $, eur, setPressed, esc } from "../ui.js";
@@ -22,16 +22,19 @@ export function renderRestaurant() {
   document.querySelectorAll("[data-rt]").forEach(b => b.setAttribute("aria-selected", b.dataset.rt == restaurantTab));
   $("#rbody").innerHTML =
     restaurantTab == "orders"
-      ? ml
-          .map(
-            o =>
-              `<div class="card"><div class="row" style="padding:0"><b>${T("Order")} #${o.id}</b><span class="badge ${o.status}">${T(STATUS_LABELS[o.status])}</span></div><div style="color:var(--muted);font-size:14px;margin-top:6px">${itemsHtml(o.items)}<br>${esc(o.addr)} · ${eur(o.total)}${o.note ? `<br>📝 ${esc(o.note)}` : ""}</div>${orderActions(o)}${NEXT[o.status] ? `<button class="sm" data-o="${o.id}">${T(NEXT[o.status])}</button>` : ""}</div>`,
-          )
+      ? [
+          ["New", o => o.status == "new"],
+          ["In progress", o => ["preparing", "ready", "ontheway"].includes(o.status)],
+          ["Completed", o => isFinal(o)],
+        ]
+          .map(([title, test]) => [title, ml.filter(test)])
+          .filter(([, l]) => l.length)
+          .map(([title, l]) => `<h3 class="grp">${T(title)} <i>${l.length}</i></h3>` + l.map(orderCard).join(""))
           .join("")
       : Object.keys(state.menu)
           .map(
             c =>
-              `<h3 style="margin:16px 0 4px;font-size:18px">${T(c)}</h3>` +
+              `<h3 class="grp">${T(c)}</h3>` +
               state.menu[c]
                 .map(
                   i =>
@@ -96,4 +99,8 @@ export function onMenuChange(t) {
 // Rifà la vista quando cambia qualcosa in un'altra scheda, senza interrompere chi scrive un prezzo.
 export function syncRestaurant() {
   if (!$("#rbody").contains(document.activeElement)) renderRestaurant();
+}
+
+function orderCard(o) {
+  return `<div class="card ord ${o.status}"><div class="row" style="padding:0"><b>${T("Order")} #${o.id}</b><span class="badge ${o.status}">${T(STATUS_LABELS[o.status])}</span></div><div class="body">${itemsHtml(o.items)}<br>${esc(o.addr)} · ${eur(o.total)}${o.note ? `<br>📝 ${esc(o.note)}` : ""}</div>${orderActions(o)}${NEXT[o.status] ? `<button class="sm" data-o="${o.id}">${T(NEXT[o.status])}</button>` : ""}</div>`;
 }

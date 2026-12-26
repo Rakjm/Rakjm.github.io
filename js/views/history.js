@@ -13,7 +13,7 @@ export function renderHistory() {
     ? l
         .map(
           ([o, i]) =>
-            `<div class="card"><div class="row" style="padding:0"><b>${esc(STORES[o.s].n)}</b><span>${new Date(o.ts).toLocaleDateString(state.lang, { day: "numeric", month: "short" })}</span></div><div style="color:var(--muted);font-size:14px;margin-top:6px">${itemsHtml(o.items)}</div><div class="row" style="padding:8px 0 0"><b>${eur(o.total)}</b><button class="sm" style="margin:0" data-re="${i}">${T("Reorder")}</button></div></div>`,
+            `<div class="card hist"><span class="thumb" style="--c:${STORES[o.s].g}">${STORES[o.s].e}</span><div><b>${esc(STORES[o.s].n)}</b><small>${new Date(o.ts).toLocaleDateString(state.lang, { day: "numeric", month: "short" })} · ${eur(o.total)}</small><p>${itemsHtml(o.items)}</p></div><button class="sm" data-re="${i}">${T("Reorder")}</button></div>`,
         )
         .join("")
     : `<p>${T("No orders yet")}</p>`;
@@ -28,10 +28,5 @@ function reorder(o) {
   show("cart", true);
 }
 export const historyClicks = {
-  orders: () => {
-    renderHistory();
-    show("mine", true);
-  },
-  oclose: () => show("mine", false),
   re: t => reorder(myOrders[+t.dataset.re]),
 };

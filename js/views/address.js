@@ -17,7 +17,7 @@ function showMap(a) {
 function setAddr(a) {
   state.address = a;
   $("#addr").value = a.t;
-  $("#addrtxt").textContent = "📍 " + a.t.split(",")[0];
+  $("#addrtxt").textContent = a.t.split(",")[0];
 }
 export async function searchAddr() {
   const v = $("#aq").value.trim();

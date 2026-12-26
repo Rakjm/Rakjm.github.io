@@ -14,22 +14,22 @@ run(async ({ ctx, url }) => {
   const click = s => p.locator(s).locator("visible=true").first().click();
   const text = s => p.locator(s).innerText();
   const login = async (who, pw = "demo1234") => { await p.fill("#ae", who + "@demo.nl"); await p.fill("#ap", pw); await click("#asubmit"); };
-  const logout = async () => { await click("[data-logout]"); await p.waitForSelector("#auth:visible"); };
+  const logout = async () => { if (await p.locator("#nav").isVisible()) await click('#nav [data-nav="account"]'); await click("[data-logout]"); await p.waitForSelector("#auth:visible"); };
 
   await p.goto(url); await p.waitForFunction(() => localStorage.yd_users); await snap("login");
   await login("cliente", "sbagliata"); await p.waitForFunction(() => document.querySelector("#aerr").textContent); await snap("password errata");
   await login("cliente"); await p.waitForSelector("#home:visible"); await snap("home");
-  for (const l of ["it", "nl", "de", "en"]) { await p.locator("#home .langsel").selectOption(l); await snap("lingua " + l); }
+  await click('#nav [data-nav="account"]'); for (const l of ["it", "nl", "de", "en"]) { await p.locator("#account .langsel").selectOption(l); await snap("lingua " + l); } await click('#nav [data-nav="home"]');
   await click('[data-f="Fast food"]'); await snap("filtro"); await click('[data-f="All"]');
   await p.fill("#q", "pizza"); await snap("ricerca"); await p.fill("#q", "");
   await p.selectOption("#sort", "fast"); await snap("ordinamento"); await click('[data-fav="2"]'); await click('[data-f="Favourites"]'); await snap("preferiti"); await click('[data-f="All"]');
-  await click("[data-orders]"); await snap("storico"); await click("[data-re]"); await snap("riordino"); await click("#cart [data-close]"); await click("[data-home]");
+  await click('#nav [data-nav="orders"]'); await snap("storico"); await click("[data-re]"); await snap("riordino"); await click("#cart [data-close]"); await click("[data-home]");
   await click('#home [data-mode="pickup"]'); await snap("ritiro"); await click('#home [data-mode="delivery"]');
-  await click("#addrtxt"); await p.fill("#aq", "Damrak 1"); await click("#asearch"); await click("[data-ai]"); await snap("indirizzo"); await click("#aok"); await snap("indirizzo ok");
+  await click(".where"); await p.fill("#aq", "Damrak 1"); await click("#asearch"); await click("[data-ai]"); await snap("indirizzo"); await click("#aok"); await snap("indirizzo ok");
   // GPS negato
-  await click("#addrtxt"); await click("#gps"); await p.waitForFunction(() => /denied/.test(document.querySelector("#amsg").textContent)); await snap("gps negato"); await click("[data-lclose]");
+  await click(".where"); await click("#gps"); await p.waitForFunction(() => /denied/.test(document.querySelector("#amsg").textContent)); await snap("gps negato"); await click("[data-lclose]");
   // ordine
-  await click('[data-s="0"]'); await snap("menu"); await click('[data-c="#2B4C9B"]'); await click('[data-add="Bitterballen (8)"]'); await click('[data-add="Bitterballen (8)"]'); await click('[data-add="Haring broodje"]'); await click("#oadd");
+  await click('[data-s="0"]'); await snap("menu"); await click('[data-add="Bitterballen (8)"]'); await click('[data-add="Bitterballen (8)"]'); await click('[data-add="Haring broodje"]'); await click("#oadd");
   await click('[data-t="Mains"]'); await click('[data-add="Nasi goreng speciaal"]'); await click('[data-opt="No onion"]'); await click('[data-opt="Extra satay"]'); await snap("opzioni"); await click("#oadd"); await snap("menu 2");
   await click("#open"); await snap("carrello"); await p.fill("#promo", "NO"); await click("#applyp"); await snap("codice errato");
   await p.fill("#promo", "welcome10"); await click("#applyp"); await click('[data-tip="2"]'); await click('[data-pm="Cash"]'); await click('#cart [data-m="Haring broodje"]');
@@ -52,7 +52,7 @@ run(async ({ ctx, url }) => {
   await ctx.grantPermissions(["geolocation"]); await ctx.setGeolocation({ latitude: 52.371, longitude: 4.89 });
   await click("#rgps"); await p.waitForFunction(() => !document.querySelector("#gpsnote").hidden); await snap("rider gps attivo"); await click("#rgps"); await logout();
   // ordine rapido + tracking + sessione dopo il ricaricamento
-  await login("cliente"); await p.waitForSelector("#home:visible"); assert.match(await text("#active"), /#1043.*\s*Delivered/); await click("#testo"); await p.waitForSelector("#done:visible"); await snap("ordine rapido"); await click("[data-dclose]"); assert.match(await text("#active"), /#1044/); await click('[data-track="1044"]'); await snap("nuovo ordine");
+  await login("cliente"); await p.waitForSelector("#home:visible"); assert.match(await text("#active"), /#1043.*\s*Delivered/); await click('#nav [data-nav="account"]'); await click("#testo"); await p.waitForSelector("#done:visible"); await snap("ordine rapido"); await click("[data-dclose]"); assert.match(await text("#active"), /#1044/); await click('[data-track="1044"]'); await snap("nuovo ordine");
   await p.reload(); await p.waitForSelector("#done:visible"); assert.match(await text("#onum"), /1044/); await snap("ricaricato"); await click("[data-dclose]"); await logout();
   // registrazione
   await click('[data-atab="reg"]'); await click('[data-role="restaurant"]'); await p.fill("#an", "Mario <i>R</i>"); await p.fill("#ac", "SBAGLIATO"); await login("mario"); await p.waitForFunction(() => /Invalid/.test(document.querySelector("#aerr").textContent)); await snap("codice invito errato");
