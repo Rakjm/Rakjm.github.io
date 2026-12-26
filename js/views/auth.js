@@ -1,9 +1,9 @@
 import { resetDemo } from "../services/sync.js";
 import { STORES } from "../data/demo.js";
 import { T } from "../i18n.js";
-import { loadSession, saveSession, signIn, signUp } from "../services/auth.js";
-import { stopTracking, updateRider } from "../services/location.js";
-import { followedOrders, isFinal } from "../services/orders.js";
+import { demoUser, loadSession, saveSession, signIn, signUp } from "../services/auth.js";
+import { dropStaleGps, stopTracking, updateRider } from "../services/location.js";
+import { followedOrders, isFinal, orders } from "../services/orders.js";
 import { state } from "../state.js";
 import { $, setPressed, show } from "../ui.js";
 import { clearCart } from "./cart.js";
@@ -46,7 +46,19 @@ function hideAll() {
   $(".bar").hidden = true;
   $("#home").hidden = true;
 }
+// Barra di prova: cambia ruolo nella stessa scheda, senza login. Da togliere prima del lancio.
+const lastUser = {};
+async function switchRole(role) {
+  await ready;
+  let u = lastUser[role] || demoUser(role);
+  // Il ristorante demo segue il locale dell'ultimo ordine in attesa.
+  const waiting = role == "restaurant" && orders.find(o => o.status == "new");
+  if (waiting) u = { ...u, st: waiting.s };
+  if (role == "rider") updateRider({ online: true });
+  enter(u);
+}
 function enter(u) {
+  lastUser[u.r] = u;
   state.user = u;
   state.role = u.r;
   saveSession(u.e);
@@ -54,6 +66,7 @@ function enter(u) {
   $("#aerr").textContent = "";
   $("#auth").hidden = true;
   hideAll();
+  setPressed("as", u.r);
   document.body.style.overflow = "";
   if (state.role == "customer") {
     greet();
@@ -69,7 +82,7 @@ function enter(u) {
     renderRestaurant();
     show("rest", true);
   } else {
-    stopTracking(); // dopo un ricaricamento il GPS non è più attivo
+    dropStaleGps();
     updateRider({ name: u.n.split(" ")[0] });
     renderRider();
     show("rider", true);
@@ -84,6 +97,7 @@ function logout() {
   state.role = null;
   state.order = null;
   clearCart();
+  for (const r in lastUser) delete lastUser[r];
   saveSession(null);
   authMode = "login";
   authRole = "customer";
@@ -94,6 +108,7 @@ function logout() {
   $("#aerr").textContent = "";
   authLabel();
   hideAll();
+  setPressed("as", "");
   $("#auth").hidden = false;
   document.body.style.overflow = "hidden";
 }
@@ -114,4 +129,5 @@ export const authClicks = {
   "#asubmit": authSubmit,
   "#reset": resetDemo,
   logout,
+  as: t => switchRole(t.dataset.as),
 };

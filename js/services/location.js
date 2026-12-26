@@ -28,6 +28,10 @@ export function startTracking(onMove, onError) {
     { enableHighAccuracy: true, maximumAge: 2000, timeout: 15000 },
   );
 }
+// Dopo un ricaricamento il GPS non è più attivo, anche se era salvato come tale.
+export function dropStaleGps() {
+  if (watchId === null && RIDER.live) updateRider({ live: false });
+}
 // Se il rider chiude la pagina, il cliente non deve restare fermo sull'ultima posizione.
 addEventListener("pagehide", () => {
   if (watchId !== null) stopTracking();

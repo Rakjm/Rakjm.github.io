@@ -78,7 +78,7 @@
   <ol class="steps" id="steps"></ol>
   <div id="trk"></div>
   <div id="rate" hidden><h3>Rate your order</h3><div id="stars"></div><p id="rmsg"></p></div>
-  <p class="note">Demo: open the app in a second tab and sign in as the restaurant (ristorante@demo.nl) to accept this order.</p>
+  <p class="note">Demo: tap Restaurant at the top to accept this order, then Rider to deliver it.</p>
   <button class="cta" id="again"><span>Start a new order</span></button>
 </div></section>
 
@@ -129,6 +129,7 @@
   <label class="lang" style="color:var(--ink)"><span aria-hidden="true">🌐</span><select class="langsel" aria-label="Language" style="color:var(--ink);background:var(--surface);border:2px solid var(--line)"><option value="en">English</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="de">Deutsch</option></select></label>
 </div></section>
 
+<nav id="demobar" aria-label="Demo"><button data-as="customer">👤 <span>Customer</span></button><button data-as="restaurant">🍲 <span>Restaurant</span><i hidden></i></button><button data-as="rider">🛵 <span>Rider</span><i hidden></i></button></nav>
 <div id="toast" role="status" hidden></div>
 <script type="module" src="js/main.js"></script>
 </body>

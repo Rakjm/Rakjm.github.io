@@ -37,6 +37,7 @@ document.addEventListener("click", e => {
   if (!t) return;
   const k = ["#" + t.id, ...Object.keys(t.dataset)].find(k => Object.hasOwn(CLICKS, k));
   if (k) CLICKS[k](t);
+  renderDemoBar();
 });
 document.addEventListener("change", e => {
   if (e.target.id == "sort") setSort(e.target.value);
@@ -95,6 +96,19 @@ storage.get("yd_fav", []).forEach(i => favourites.add(i));
 loadShared();
 setLang(savedLang());
 startAuth();
-setInterval(tick, 1000);
+// Numeri sulla barra di prova: ordini da accettare e consegne da prendere.
+function renderDemoBar() {
+  const counts = { restaurant: orders.filter(o => o.status == "new").length, rider: openJobs().length };
+  for (const r in counts) {
+    const i = $(`[data-as="${r}"] i`);
+    i.textContent = counts[r];
+    i.hidden = !counts[r];
+  }
+}
+renderDemoBar();
+setInterval(() => {
+  tick();
+  renderDemoBar();
+}, 1000);
 if ("serviceWorker" in navigator)
   addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));

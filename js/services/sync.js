@@ -25,13 +25,18 @@ export function mutate(change) {
 }
 // before() viene letto prima di applicare i dati nuovi e passato a after(), per capire cosa è cambiato.
 export function onRemoteChange(before, after) {
-  addEventListener("storage", e => {
-    if (e.key != KEY) return;
-    if (e.newValue === null) return location.reload();
+  const refresh = () => {
     const previous = before();
     loadShared();
     after(previous);
+  };
+  addEventListener("storage", e => {
+    if (e.key != KEY) return;
+    if (e.newValue === null) location.reload();
+    else refresh();
   });
+  // Sul telefono una scheda in secondo piano viene sospesa: al ritorno rilegge i dati.
+  document.addEventListener("visibilitychange", () => document.hidden || refresh());
 }
 export function resetDemo() {
   try {

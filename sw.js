@@ -1,5 +1,5 @@
 // Aumentare la versione a ogni rilascio. Ogni file nuovo va aggiunto a FILES.
-const CACHE = "gevel-v18";
+const CACHE = "gevel-v19";
 const FILES = [
   "./",
   "index.html",

@@ -386,10 +386,10 @@ export const TRANSLATIONS = {
     "Demo-mockup. Merknamen worden alleen ter illustratie gebruikt, zonder enige affiliatie.",
     "Demo-Mockup. Markennamen dienen nur zur Illustration, ohne Verbindung zu den Unternehmen.",
   ],
-  "Demo: open the app in a second tab and sign in as the restaurant (ristorante@demo.nl) to accept this order.": [
-    "Demo: apri l'app in una seconda scheda e accedi come ristorante (ristorante@demo.nl) per accettare questo ordine.",
-    "Demo: open de app in een tweede tabblad en log in als restaurant (ristorante@demo.nl) om deze bestelling te accepteren.",
-    "Demo: Öffne die App in einem zweiten Tab und melde dich als Restaurant (ristorante@demo.nl) an, um diese Bestellung anzunehmen.",
+  "Demo: tap Restaurant at the top to accept this order, then Rider to deliver it.": [
+    "Demo: tocca Ristorante in alto per accettare l'ordine, poi Rider per consegnarlo.",
+    "Demo: tik bovenaan op Restaurant om de bestelling te accepteren en daarna op Bezorger om te bezorgen.",
+    "Demo: Tippe oben auf Restaurant, um die Bestellung anzunehmen, dann auf Fahrer, um sie zu liefern.",
   ],
   "Make it your way": ["Personalizzalo come vuoi", "Maak het zoals jij wilt", "Ganz nach deinem Geschmack"],
   "Add to basket": ["Aggiungi al carrello", "In winkelmand", "In den Warenkorb"],

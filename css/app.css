@@ -1182,3 +1182,67 @@ button.addr {
 #reset {
   display: block;
 }
+
+/* Barra di prova per cambiare ruolo */
+:root {
+  --demobar: calc(46px + env(safe-area-inset-top, 0px));
+}
+body {
+  padding-top: 46px;
+}
+#demobar {
+  position: fixed;
+  z-index: 35;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--demobar);
+  padding: calc(6px + env(safe-area-inset-top, 0px)) 8px 6px;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  background: #17130f;
+}
+#demobar button {
+  flex: 1;
+  max-width: 170px;
+  border: 0;
+  border-radius: 999px;
+  background: #3b3328;
+  color: #fff7e6;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 0 6px;
+  white-space: nowrap;
+}
+#demobar button[aria-pressed="true"] {
+  background: #ffd23f;
+  color: #17130f;
+}
+#demobar i {
+  display: inline-block;
+  min-width: 18px;
+  border-radius: 999px;
+  background: #ff9dbb;
+  color: #17130f;
+  font-style: normal;
+  font-size: 12px;
+  line-height: 18px;
+}
+#demobar i[hidden] {
+  display: none;
+}
+.sheet {
+  top: var(--demobar);
+  padding-top: 18px;
+}
+.welcome {
+  margin-top: -18px;
+  padding-top: 32px;
+}
+#tabs {
+  top: var(--demobar);
+}
+#toast {
+  top: calc(var(--demobar) + 10px);
+}

@@ -48,6 +48,8 @@ export async function loadSession() {
   s ??= storage.get("yd_session", null);
   return s && users.find(x => x.e == s);
 }
+// Account demo di un ruolo, per la barra di prova.
+export const demoUser = role => users.find(u => u.e == DEMO_USERS.find(d => d[2] == role)[1]);
 export function saveSession(email) {
   try {
     sessionStorage.setItem("yd_session", email || "");
