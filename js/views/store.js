@@ -38,6 +38,7 @@ export function renderStore() {
 }
 
 export function renderStoreHeader() {
+  $("#heroe").textContent = state.store.e;
   $(".hero h1").textContent = state.store.n;
   $(".hero p").textContent = T(state.store.tag);
   $(".info").innerHTML =

@@ -421,4 +421,5 @@ export const TRANSLATIONS = {
   "New order": ["Nuovo ordine", "Nieuwe bestelling", "Neue Bestellung"],
   "New delivery available": ["Nuova consegna disponibile", "Nieuwe bezorging beschikbaar", "Neue Lieferung verfügbar"],
   "Reset demo data": ["Azzera i dati demo", "Demogegevens wissen", "Demodaten zurücksetzen"],
+  "Amsterdam, at your door.": ["Amsterdam, a casa tua.", "Amsterdam, bij jou thuis.", "Amsterdam, direkt zu dir."],
 };

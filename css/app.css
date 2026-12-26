@@ -994,3 +994,191 @@ button.addr {
 #toast[hidden] {
   display: none;
 }
+
+/* Intestazioni */
+.brand .hr {
+  margin-left: auto;
+}
+#whoami {
+  margin: 22px 0 0;
+  font-weight: 800;
+  color: var(--muted);
+}
+#whoami + .hl {
+  margin-top: 2px;
+}
+.topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.homeback {
+  padding: 4px 0;
+}
+.hero h1 {
+  padding-right: 84px;
+}
+.hero p {
+  padding-right: 84px;
+}
+.heroe {
+  position: absolute;
+  right: 20px;
+  top: 62px;
+  width: 84px;
+  height: 84px;
+  display: grid;
+  place-items: center;
+  font-size: 46px;
+  background: #fff;
+  border: 2px solid #17130f;
+  border-radius: 24px;
+  box-shadow: 3px 3px 0 #17130f;
+  transform: rotate(5deg);
+}
+.welcome {
+  background-color: var(--sun);
+  background-image: radial-gradient(#17130f1c 2px, transparent 2.6px);
+  background-size: 20px 20px;
+  color: #17130f;
+  margin: calc(-18px - env(safe-area-inset-top, 0px)) -20px 18px;
+  padding: calc(40px + env(safe-area-inset-top, 0px)) 20px 0;
+}
+.welcome .in {
+  width: 100%;
+}
+.welcome .brand {
+  margin: 0;
+}
+.welcome .lg {
+  width: 64px;
+  height: 64px;
+}
+.welcome .brand b {
+  font-size: 48px;
+}
+.welcome p {
+  font-size: 20px;
+  font-weight: 800;
+  margin: 14px 0 10px;
+}
+
+/* Stato dell'ordine */
+.status {
+  background: var(--sun);
+  color: #17130f;
+  border: 2px solid var(--line);
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: var(--sh);
+}
+.status.ontheway,
+.status.delivered {
+  background: var(--mint);
+}
+.status.rejected {
+  background: var(--pink);
+}
+.status em {
+  font-style: normal;
+  font-size: 44px;
+  line-height: 1;
+}
+.status p {
+  margin: 10px 0 14px;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.track {
+  height: 12px;
+  border: 2px solid #17130f;
+  border-radius: 999px;
+  background: #fff;
+  overflow: hidden;
+}
+.track i {
+  display: block;
+  height: 100%;
+  background: #17130f;
+  transition: width 0.5s;
+}
+.steps li {
+  position: relative;
+}
+.steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: calc(50% + 12px);
+  height: calc(100% - 24px);
+  border-left: 2px solid var(--line);
+}
+
+/* Mappa */
+.map .block {
+  fill: var(--surface);
+  opacity: 0.75;
+}
+.map .park {
+  fill: #7be0b5;
+}
+.map .canal {
+  fill: none;
+  stroke: #8ec5ff;
+  stroke-width: 16;
+}
+
+/* Movimento */
+.sheet:not([hidden]) > .in {
+  animation: rise 0.22s ease-out;
+}
+#toast:not([hidden]) {
+  animation: drop 0.25s ease-out;
+}
+.add,
+.seg button,
+.trio button,
+.chip,
+.sm,
+.back,
+.act {
+  transition:
+    transform 0.08s,
+    box-shadow 0.08s;
+}
+.add:active,
+.seg button:active,
+.trio button:active,
+.chip:active,
+.sm:active,
+.back:active,
+.act:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+@keyframes rise {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+}
+@keyframes drop {
+  from {
+    transform: translateY(-24px);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.gables {
+  width: calc(100% + 40px);
+  margin-left: -20px;
+}
+#reset {
+  display: block;
+}

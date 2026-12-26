@@ -15,11 +15,11 @@
 </head>
 <body>
 <div id="home" class="wrap">
-  <div class="brand"><svg class="lg" viewBox="0 0 64 64" aria-hidden="true"><rect x="3" y="3" width="58" height="58" rx="16" fill="#FFD23F" stroke="#17130F" stroke-width="4"/><path d="M16 50V30h5v-5h5v-5h12v5h5v5h5v20z" fill="#17130F"/><rect x="25" y="30" width="6" height="6" rx="1" fill="#FFD23F"/><rect x="35" y="30" width="6" height="6" rx="1" fill="#FFD23F"/><rect x="29" y="41" width="8" height="9" rx="4" fill="#FFD23F"/></svg><div class="bt"><b>yalla</b><small>DELIVERY</small></div></div>
-  <div class="hbar"><button class="addr" data-loc id="addrtxt">📍 Prinsengracht 123</button><span class="hr"><select class="langsel" aria-label="Language"><option value="en">EN</option><option value="it">IT</option><option value="nl">NL</option><option value="de">DE</option></select></span></div>
-  <div class="row2"><div class="seg" role="group"><button data-mode="delivery" aria-pressed="true">Delivery</button><button data-mode="pickup" aria-pressed="false">Pickup</button></div><button class="mini" data-orders>My orders</button></div>
-  <div class="row2"><span id="whoami" style="font-weight:800"></span><button class="mini" data-logout>Log out</button></div>
+  <div class="brand"><svg class="lg" viewBox="0 0 64 64" aria-hidden="true"><rect x="3" y="3" width="58" height="58" rx="16" fill="#FFD23F" stroke="#17130F" stroke-width="4"/><path d="M16 50V30h5v-5h5v-5h12v5h5v5h5v20z" fill="#17130F"/><rect x="25" y="30" width="6" height="6" rx="1" fill="#FFD23F"/><rect x="35" y="30" width="6" height="6" rx="1" fill="#FFD23F"/><rect x="29" y="41" width="8" height="9" rx="4" fill="#FFD23F"/></svg><div class="bt"><b>yalla</b><small>DELIVERY</small></div><span class="hr"><select class="langsel" aria-label="Language"><option value="en">EN</option><option value="it">IT</option><option value="nl">NL</option><option value="de">DE</option></select><button class="mini" data-logout>Log out</button></span></div>
+  <div class="hbar"><button class="addr" data-loc id="addrtxt">📍 Prinsengracht 123</button><button class="mini" data-orders>My orders</button></div>
+  <div class="row2"><div class="seg" role="group"><button data-mode="delivery" aria-pressed="true">Delivery</button><button data-mode="pickup" aria-pressed="false">Pickup</button></div></div>
   <div id="active"></div>
+  <p id="whoami"></p>
   <h2 class="hl">What would you like to order?</h2>
   <input id="q" type="search" aria-label="Search" placeholder="Search restaurants and stores">
   <div class="promo" id="promobox"></div>
@@ -30,16 +30,10 @@
 </div>
 <div class="app" hidden>
   <header class="hero">
-    <button class="homeback" data-home>‹ All stores</button>
-    <div class="brandbar">
-      <div class="swatches" role="group" aria-label="Restaurant colour">
-        <button class="sw" style="background:#B4412F" data-c="#B4412F" aria-pressed="true" aria-label="Brick red"></button>
-        <button class="sw" style="background:#2B4C9B" data-c="#2B4C9B" aria-pressed="false" aria-label="Delft blue"></button>
-        <button class="sw" style="background:#1F6F78" data-c="#1F6F78" aria-pressed="false" aria-label="Canal green"></button>
-      </div></div>
+    <div class="topline"><button class="homeback" data-home>‹ All stores</button><div class="swatches" role="group" aria-label="Restaurant colour"><button class="sw" style="background:#B4412F" data-c="#B4412F" aria-pressed="true" aria-label="Brick red"></button><button class="sw" style="background:#2B4C9B" data-c="#2B4C9B" aria-pressed="false" aria-label="Delft blue"></button><button class="sw" style="background:#1F6F78" data-c="#1F6F78" aria-pressed="false" aria-label="Canal green"></button></div></div>
+    <span class="heroe" id="heroe" aria-hidden="true"></span>
     <h1>Café De Gevel</h1>
     <p>Dutch and Indonesian classics, Jordaan, Amsterdam</p>
-    <label class="lang"><span aria-hidden="true">🌐</span><select class="langsel" aria-label="Language"><option value="en">English</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="de">Deutsch</option></select></label>
     <svg class="gables" viewBox="0 0 480 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46V30H6V24H14V18H22V12H38V18H46V24H54V30H60H66V26L90 8L114 26V30H120H126V28Q126 12 150 12Q174 12 174 28V30H180H186V24H194V18H202V12H218V18H226V24H234V30H240H246V26L270 8L294 26V30H300H306V28Q306 12 330 12Q354 12 354 28V30H360H366V24H374V18H382V12H398V18H406V24H414V30H420H426V26L450 8L474 26V30H480V46Z"/></svg>
   </header>
   <div class="info"><span><b>30–40 min</b> delivery</span><span>Min. order <b>€15</b></span><span>Fee <b>€2.50</b></span></div>
@@ -80,7 +74,7 @@
 <section class="sheet" id="done" hidden><div class="in">
   <button class="back" data-dclose>‹ All stores</button>
   <h2><span>Order</span> <span id="onum"></span></h2>
-  <p id="eta" style="margin:0;color:var(--muted)">Estimated arrival in 30–40 minutes.</p>
+  <div class="status" id="status"><em id="semoji" aria-hidden="true"></em><p id="eta" role="status"></p><div class="track" aria-hidden="true"><i id="sbar"></i></div></div>
   <ol class="steps" id="steps"></ol>
   <div id="trk"></div>
   <div id="rate" hidden><h3>Rate your order</h3><div id="stars"></div><p id="rmsg"></p></div>
@@ -121,8 +115,7 @@
   <button class="cta" id="aok" style="margin-top:16px"><span>Confirm address</span></button>
 </div></section>
 
-<section class="sheet" id="auth" style="z-index:30"><div class="in">
-  <div class="brand"><svg class="lg" viewBox="0 0 64 64" aria-hidden="true"><rect x="3" y="3" width="58" height="58" rx="16" fill="#FFD23F" stroke="#17130F" stroke-width="4"/><path d="M16 50V30h5v-5h5v-5h12v5h5v5h5v20z" fill="#17130F"/><rect x="25" y="30" width="6" height="6" rx="1" fill="#FFD23F"/><rect x="35" y="30" width="6" height="6" rx="1" fill="#FFD23F"/><rect x="29" y="41" width="8" height="9" rx="4" fill="#FFD23F"/></svg><div class="bt"><b>yalla</b><small>DELIVERY</small></div></div>
+<section class="sheet" id="auth" style="z-index:30"><div class="welcome"><div class="in"><div class="brand"><svg class="lg" viewBox="0 0 64 64" aria-hidden="true"><rect x="3" y="3" width="58" height="58" rx="16" fill="#FFD23F" stroke="#17130F" stroke-width="4"/><path d="M16 50V30h5v-5h5v-5h12v5h5v5h5v20z" fill="#17130F"/><rect x="25" y="30" width="6" height="6" rx="1" fill="#FFD23F"/><rect x="35" y="30" width="6" height="6" rx="1" fill="#FFD23F"/><rect x="29" y="41" width="8" height="9" rx="4" fill="#FFD23F"/></svg><div class="bt"><b>yalla</b><small>DELIVERY</small></div></div><p>Amsterdam, at your door.</p></div><svg class="gables" viewBox="0 0 480 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46V30H6V24H14V18H22V12H38V18H46V24H54V30H60H66V26L90 8L114 26V30H120H126V28Q126 12 150 12Q174 12 174 28V30H180H186V24H194V18H202V12H218V18H226V24H234V30H240H246V26L270 8L294 26V30H300H306V28Q306 12 330 12Q354 12 354 28V30H360H366V24H374V18H382V12H398V18H406V24H414V30H420H426V26L450 8L474 26V30H480V46Z"/></svg></div><div class="in">
   <div class="seg"><button data-atab="login" aria-pressed="true">Log in</button><button data-atab="reg" aria-pressed="false">Create account</button></div>
   <div id="fn" hidden><label for="an">Name</label><input id="an" autocomplete="name"></div>
   <label for="ae">Email</label><input id="ae" type="email" autocomplete="email">

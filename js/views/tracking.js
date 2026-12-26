@@ -16,6 +16,9 @@ export function renderTracking() {
     ? ""
     : STEPS.map((s, k) => `<li class="${k < i || i == 4 ? "done" : k == i ? "now" : ""}">${T(s)}</li>`).join("");
   $("#onum").textContent = "#" + state.order.id;
+  $("#semoji").textContent = rj ? "😕" : ["🧾", "👨‍🍳", "🛍️", "🛵", "🎉"][i];
+  $("#sbar").style.width = (rj ? 0 : (i + 1) * 20) + "%";
+  $("#status").className = "status " + state.order.status;
   $("#eta").textContent = rj
     ? T("Your order was declined: {0}.", T(state.order.reason || "Too busy"))
     : i == 4

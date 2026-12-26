@@ -60,6 +60,15 @@ export function riderPos(o) {
     : RIDER.ll || [storeLatLng(o)[0] + 0.006, storeLatLng(o)[1] - 0.009];
 }
 
+// Sfondo illustrato: isolati, un parco e i canali. Non corrisponde a strade reali.
+const CITY = (() => {
+  let blocks = "";
+  for (let x = 0; x < 7; x++)
+    for (let y = 0; y < 5; y++)
+      blocks += `<rect x="${x * 52 - 6}" y="${y * 48 - 4}" width="44" height="40" rx="7" class="${(x * 3 + y) % 11 == 4 ? "park" : "block"}"/>`;
+  return `${blocks}<path d="M-10 62Q90 22 170 82T350 52M-10 172Q110 122 200 177T350 142" class="canal"/>`;
+})();
+
 export function mapSVG(o) {
   const R = STORES[o.s],
     a = storeLatLng(o),
@@ -84,7 +93,7 @@ export function mapSVG(o) {
     P = pathOf(o).map(px);
   const pin = (q, e, bg) =>
     `<circle cx="${q[0]}" cy="${q[1]}" r="16" fill="${bg}" stroke="#17130F" stroke-width="2.5"/><text x="${q[0]}" y="${q[1] + 6}" font-size="17" text-anchor="middle">${e}</text>`;
-  return `<svg class="map" viewBox="0 0 ${W} ${H}" role="img" aria-label="Map"><path d="M-10 60Q90 20 170 80T350 50M-10 170Q110 120 200 175T350 140" fill="none" stroke="#8EC5FF" stroke-width="16" opacity=".55"/><path d="M0 110H340M120 0V220M250 0V220" stroke="var(--bg)" stroke-width="5" opacity=".8"/><polyline points="${P.map(q => q.join(",")).join(" ")}" fill="none" stroke="#17130F" stroke-width="3" stroke-dasharray="7 6"/>${pin(P[0], R.e, "#fff")}${pin(P[2], "🏠", "#FF9DBB")}${r ? pin(px(r), "🛵", "#FFD23F") : ""}</svg>`;
+  return `<svg class="map" viewBox="0 0 ${W} ${H}" role="img" aria-label="Map">${CITY}<polyline points="${P.map(q => q.join(",")).join(" ")}" fill="none" stroke="#17130F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><polyline points="${P.map(q => q.join(",")).join(" ")}" fill="none" stroke="#FFD23F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${pin(P[0], R.e, "#fff")}${pin(P[2], "🏠", "#FF9DBB")}${r ? pin(px(r), "🛵", "#FFD23F") : ""}</svg>`;
 }
 
 export function gpsErr(er) {
