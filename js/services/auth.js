@@ -35,11 +35,11 @@ async function makeUser(n, e, r, st, password) {
 // Restituisce l'utente della sessione salvata, se c'è.
 export async function loadSession() {
   users = storage.get("yd_users", null);
-  if (!users) {
-    users = [];
-    for (const [n, e, r, st] of DEMO_USERS) users.push(await makeUser(n, e, r, st, DEMO_PASSWORD));
-    storage.set("yd_users", users);
-  }
+  // Gli account demo aggiunti in una versione nuova devono comparire anche a chi aveva già aperto l'app.
+  users ||= [];
+  const missing = DEMO_USERS.filter(d => !users.some(u => u.e == d[1]));
+  for (const [n, e, r, st] of missing) users.push(await makeUser(n, e, r, st, DEMO_PASSWORD));
+  if (missing.length) storage.set("yd_users", users);
   // La sessione della scheda ha la precedenza: due schede possono avere ruoli diversi.
   let s = null;
   try {

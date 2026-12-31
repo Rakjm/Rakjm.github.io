@@ -4,8 +4,7 @@ import { T, saveLang, savedLang, translatePage } from "./i18n.js";
 import { STORES } from "./data/demo.js";
 import { alertUser } from "./notify.js";
 import { storage } from "./services/auth.js";
-import { RIDER } from "./services/location.js";
-import { orders } from "./services/orders.js";
+import { needsRider, orders } from "./services/orders.js";
 import { loadShared, onRemoteChange } from "./services/sync.js";
 import { favourites, state } from "./state.js";
 import { optionsClicks, renderOptions } from "./views/options.js";
@@ -16,8 +15,9 @@ import { authClicks, authLabel, authSubmit, greet, startAuth } from "./views/aut
 import { cartClicks, renderCart } from "./views/cart.js";
 import { historyClicks, renderHistory } from "./views/history.js";
 import { homeClicks, renderHome, setSearch, setSort } from "./views/home.js";
+import { managerClicks, onCostInput, renderManager, syncManager } from "./views/manager.js";
 import { onMenuChange, renderRestaurant, restaurantClicks, syncRestaurant } from "./views/restaurant.js";
-import { openJobs, renderRider, riderClicks, tick } from "./views/rider.js";
+import { newJobs, renderRider, riderClicks, tick } from "./views/rider.js";
 import { onScroll, renderStore, renderStoreHeader, storeClicks } from "./views/store.js";
 import { renderTracking, trackingClicks } from "./views/tracking.js";
 
@@ -31,6 +31,7 @@ const CLICKS = {
   ...trackingClicks,
   ...restaurantClicks,
   ...riderClicks,
+  ...managerClicks,
   ...addressClicks,
   ...authClicks,
 };
@@ -51,6 +52,7 @@ document.addEventListener("keydown", e => {
   if (e.target.id == "aq") searchAddr();
   else if (e.target.id == "ae" || e.target.id == "ap") authSubmit();
 });
+document.addEventListener("input", e => e.target.dataset.cost && onCostInput(e.target));
 addEventListener("scroll", onScroll, { passive: true });
 // Toccare lo sfondo chiude il pannello delle opzioni.
 $("#opts").addEventListener("click", e => e.target.id == "opts" && show("opts", false));
@@ -72,15 +74,22 @@ function setLang(l) {
   $("#q").placeholder = T("Search restaurants and stores");
   $("#aq").placeholder = T("Street, number, city");
   renderRider();
+  renderManager();
   authLabel();
   if (state.user && state.role == "customer") greet();
 }
 
 // Modifiche arrivate da un'altra scheda: ridisegna la vista del ruolo attivo e avvisa delle novità.
 const newOrders = () =>
-  orders.filter(o => o.status == "new" && state.role == "restaurant" && STORES[o.s] == state.store).map(o => o.id);
-const newJobs = () => (state.role == "rider" && RIDER.online ? openJobs().map(o => o.id) : []);
-const toHandle = () => [...newOrders(), ...newJobs()];
+  orders
+    .filter(o => o.status == "new" && !o.sim && state.role == "restaurant" && STORES[o.s] == state.store)
+    .map(o => o.id);
+const toHandle = () =>
+  state.role == "rider"
+    ? newJobs().map(o => o.id)
+    : state.role == "manager"
+      ? orders.filter(o => needsRider(o) && !o.sim).map(o => o.id)
+      : newOrders();
 onRemoteChange(toHandle, before => {
   const fresh = toHandle().find(id => !before.includes(id));
   if (state.role == "restaurant") {
@@ -89,6 +98,9 @@ onRemoteChange(toHandle, before => {
   } else if (state.role == "rider") {
     renderRider();
     if (fresh) alertUser(T("New delivery available") + " #" + fresh);
+  } else if (state.role == "manager") {
+    syncManager();
+    if (fresh) alertUser(T("{0}: no free rider right now", "#" + fresh));
   } else if (state.role == "customer") {
     renderTracking();
     renderHome();
@@ -103,7 +115,12 @@ setLang(savedLang());
 startAuth();
 // Numeri sulla barra di prova: ordini da accettare e consegne da prendere.
 function renderDemoBar() {
-  const counts = { restaurant: orders.filter(o => o.status == "new").length, rider: openJobs().length };
+  const real = orders.filter(o => !o.sim),
+    counts = {
+      restaurant: real.filter(o => o.status == "new").length,
+      rider: real.filter(o => o.rider && !o.ack).length,
+      manager: real.filter(needsRider).length,
+    };
   for (const r in counts) {
     const i = $(`[data-as="${r}"] i`);
     i.textContent = counts[r];
@@ -113,6 +130,7 @@ function renderDemoBar() {
 renderDemoBar();
 setInterval(() => {
   tick();
+  if (state.role == "manager") syncManager();
   renderDemoBar();
 }, 1000);
 if ("serviceWorker" in navigator)

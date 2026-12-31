@@ -1,7 +1,7 @@
 import { itemsHtml } from "../items.js";
 import { STORES, DEMO_STATS } from "../data/demo.js";
 import { T } from "../i18n.js";
-import { RIDER } from "../services/location.js";
+import { riderName } from "../services/fleet.js";
 import { STATUS_LABELS, acceptOrder, declineOrder, deliver, isFinal, markReady, orders } from "../services/orders.js";
 import { setAvailable, setOpen, setPrice, soldOut, isOpen } from "../services/stores.js";
 import { state } from "../state.js";
@@ -13,7 +13,7 @@ const NEXT = { preparing: "Mark as ready" };
 export function renderRestaurant() {
   $("#rest .in>p").textContent = state.store.n + " · " + T(isOpen(state.store) ? "accepting orders" : "Paused");
   setPressed("open", isOpen(state.store) ? "1" : "0");
-  const ml = orders.filter(o => o.s == STORES.indexOf(state.store)),
+  const ml = orders.filter(o => o.s == STORES.indexOf(state.store) && !o.sim),
     valid = ml.filter(o => o.status != "rejected"),
     open = valid.filter(o => o.status != "delivered").length,
     rev = valid.reduce((a, o) => a + o.total, 0) + DEMO_STATS.revenue;
@@ -57,7 +57,7 @@ function orderActions(o) {
   if (o.status == "ready" && o.mode == "pickup")
     return `<button class="sm" data-hand="${o.id}">${T("Handed to customer")}</button>`;
   if (o.mode != "pickup" && (o.status == "preparing" || o.status == "ready"))
-    return `<div class="mut">🛵 ${o.rider ? T("Rider {0} is assigned", esc(RIDER.name)) : T("Waiting for a rider")}</div>`;
+    return `<div class="mut">🛵 ${o.rider ? T("Rider {0} is assigned", esc(riderName(o))) : T("Waiting for a rider")}</div>`;
   return "";
 }
 function refresh() {

@@ -2,12 +2,13 @@ import { resetDemo } from "../services/sync.js";
 import { STORES } from "../data/demo.js";
 import { T } from "../i18n.js";
 import { demoUser, loadSession, saveSession, signIn, signUp } from "../services/auth.js";
-import { dropStaleGps, stopTracking, updateRider } from "../services/location.js";
-import { followedOrders, isFinal, orders } from "../services/orders.js";
+import { dropStaleGps, ensureRider, stopTracking } from "../services/fleet.js";
+import { followedOrders, isFinal, orders, setOnline } from "../services/orders.js";
 import { state } from "../state.js";
 import { $, setPressed, show } from "../ui.js";
 import { clearCart } from "./cart.js";
 import { showHome } from "./home.js";
+import { renderManager } from "./manager.js";
 import { renderRestaurant } from "./restaurant.js";
 import { renderRider } from "./rider.js";
 import { renderTracking } from "./tracking.js";
@@ -53,12 +54,17 @@ async function switchRole(role) {
   await ready;
   let u = lastUser[role] || demoUser(role);
   // Il ristorante demo segue il locale dell'ultimo ordine in attesa.
-  const waiting = role == "restaurant" && orders.find(o => o.status == "new");
+  const waiting = role == "restaurant" && orders.find(o => o.status == "new" && !o.sim);
   if (waiting) u = { ...u, st: waiting.s };
-  if (role == "rider") updateRider({ online: true });
-  enter(u);
+  // Il rider demo è quello a cui la centrale ha assegnato l'ultimo ordine fatto a mano.
+  if (role == "rider") {
+    const mine = () => orders.find(o => o.rider && !o.sim && !isFinal(o))?.rider;
+    if (!mine()) setOnline(ensureRider(u), true);
+    enter(u, mine());
+  } else enter(u);
 }
-function enter(u) {
+function enter(u, riderId) {
+  if (state.role == "rider") stopTracking();
   lastUser[u.r] = u;
   state.user = u;
   state.role = u.r;
@@ -82,9 +88,12 @@ function enter(u) {
     state.menu = state.store.m;
     renderRestaurant();
     show("rest", true);
+  } else if (state.role == "manager") {
+    show("manager", true);
+    renderManager();
   } else {
-    dropStaleGps();
-    updateRider({ name: u.n.split(" ")[0] });
+    state.rider = riderId || ensureRider(u);
+    dropStaleGps(state.rider);
     renderRider();
     show("rider", true);
   }
@@ -92,7 +101,7 @@ function enter(u) {
 function logout() {
   if (state.role == "rider") {
     stopTracking();
-    updateRider({ online: false });
+    setOnline(state.rider, false);
   }
   state.user = null;
   state.role = null;

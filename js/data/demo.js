@@ -198,6 +198,7 @@ export const DEMO_USERS = [
   ["Demo customer", "cliente@demo.nl", "customer"],
   ["Café De Gevel", "ristorante@demo.nl", "restaurant", 0],
   ["Daan", "rider@demo.nl", "rider"],
+  ["Yalla", "manager@demo.nl", "manager"],
 ];
 export const DEMO_PASSWORD = "demo1234";
 export const DEMO_ORDERS = [
@@ -212,7 +213,7 @@ export const DEMO_ORDERS = [
     prog: 0,
     rider: false,
     tip: 1,
-    mode: "delivery",
+    mode: "pickup",
   },
   {
     id: 1042,
@@ -240,3 +241,42 @@ export const DEMO_HISTORY = [
 ];
 // Numeri di partenza del pannello ristorante, solo per la presentazione.
 export const DEMO_STATS = { orders: 12, revenue: 312 };
+
+// Flotta di partenza. Le zone sono indicative: l'assegnazione guarda la posizione, non la zona.
+export const FLEET = [
+  { id: "daan", name: "Daan", zone: "Centrum", ll: [52.3738, 4.886] },
+  { id: "sara", name: "Sara", zone: "De Pijp", ll: [52.3556, 4.8925] },
+  { id: "milan", name: "Milan", zone: "Zuid", ll: [52.3505, 4.8785] },
+  { id: "noor", name: "Noor", zone: "Floater", ll: [52.3645, 4.899] },
+  { id: "luca", name: "Luca", zone: "Floater", ll: [52.3632, 4.8812] },
+].map(r => ({ ...r, online: false, live: false }));
+
+// Impostazioni della centrale. I costi sono ipotesi modificabili dal pannello:
+// wage = minimo legale olandese dai 21 anni dal 1° gennaio 2027; load = oneri del datore di lavoro, stima da verificare.
+export const SETTINGS = {
+  auto: true,
+  max: 2,
+  simStart: 0,
+  simNext: 0,
+  rev: 4.5,
+  wage: 15.29,
+  load: 35,
+  rate: 3,
+  other: 0.7,
+};
+
+// Serata simulata: [minuto di arrivo, locale, minuti dichiarati, minuti reali, indirizzo, posizione].
+export const SIM_ORDERS = [
+  [0, 0, 10, 10, "Prinsengracht 263", [52.3752, 4.884]],
+  [1, 1, 8, 9, "Ceintuurbaan 120", [52.3545, 4.8885]],
+  [2, 2, 12, 12, "Sarphatistraat 40", [52.3617, 4.9045]],
+  [3, 1, 9, 8, "Frans Halsstraat 26", [52.3565, 4.8895]],
+  [5, 3, 5, 5, "Nieuwmarkt 4", [52.3723, 4.9003]],
+  [6, 2, 12, 21, "Plantage Middenlaan 14", [52.3666, 4.9125]],
+  [8, 0, 12, 12, "Rozengracht 88", [52.3727, 4.8785]],
+  [9, 1, 10, 10, "Cornelis Schuytstraat 30", [52.3535, 4.8735]],
+  [11, 1, 9, 10, "Van Baerlestraat 55", [52.3572, 4.8795]],
+  [13, 2, 10, 10, "Weesperstraat 61", [52.3643, 4.9075]],
+  [14, 0, 10, 10, "Haarlemmerdijk 70", [52.3822, 4.8885]],
+  [16, 1, 8, 8, "Gerard Doustraat 90", [52.3565, 4.8925]],
+];

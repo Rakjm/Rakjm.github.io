@@ -1,6 +1,6 @@
 // Dati condivisi tra le schede dello stesso browser e conservati al ricaricamento.
 // Non arrivano ad altri dispositivi: per quello serve il backend.
-const KEY = "yd_shared";
+const KEY = "yd_shared2";
 const parts = {};
 
 // Ogni servizio registra la propria parte: get la legge, set la sostituisce.
@@ -40,7 +40,7 @@ export function onRemoteChange(before, after) {
 }
 export function resetDemo() {
   try {
-    ["yd_shared", "yd_fav", "yd_users", "yd_session"].forEach(k => localStorage.removeItem(k));
+    ["yd_shared", "yd_shared2", "yd_fav", "yd_users", "yd_session"].forEach(k => localStorage.removeItem(k));
     sessionStorage.removeItem("yd_session");
   } catch (e) {}
   location.reload();

@@ -1628,3 +1628,82 @@ label {
     width: 100%;
   }
 }
+
+/* Centrale operativa */
+#manager .map,
+#rider .map {
+  border-radius: 18px;
+}
+#manager .map {
+  margin: 12px 0;
+}
+#manager p.mut {
+  margin: 8px 2px;
+}
+#manager .line .sm {
+  flex: none;
+  margin: 0;
+}
+#manager .line small {
+  display: block;
+}
+#mbody .link {
+  margin-top: 10px;
+}
+.ok {
+  margin: 12px 2px;
+  color: var(--good);
+  font-weight: 700;
+}
+.rank {
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.chip {
+  display: inline-block;
+  margin: 8px 6px 0 0;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--mint) 35%, var(--surface));
+  font-size: 12px;
+  font-weight: 700;
+}
+.chip.bad {
+  background: color-mix(in srgb, var(--pink) 45%, var(--surface));
+}
+.pos {
+  color: var(--good);
+}
+.neg {
+  color: var(--bad);
+}
+.offer {
+  border: 2px solid var(--sun);
+}
+.offer .sm {
+  margin: 0;
+  background: var(--sun);
+  color: #17130f;
+}
+/* Quattro ruoli nella barra di prova: sul telefono restano solo i nomi. */
+@media (max-width: 520px) {
+  #demobar {
+    gap: 4px;
+  }
+  #demobar button {
+    font-size: 0;
+  }
+  #demobar span {
+    font-size: 12px;
+  }
+}
+#mbody .card.line {
+  margin: 10px 0 !important;
+}
+#mres {
+  margin-top: 16px;
+}
+.stat span {
+  display: block;
+  line-height: 1.3;
+}

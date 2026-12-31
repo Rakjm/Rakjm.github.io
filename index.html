@@ -116,10 +116,19 @@
 <section class="sheet" id="rider" hidden><div class="in">
   <button class="back" data-logout>Log out</button>
   <h2>Rider app</h2>
+  <p class="mut" id="rname"></p>
   <p class="note" id="gpserr" hidden></p>
   <p class="note" id="gpsnote" hidden>GPS is active. Your real position is used for the rider.</p>
   <div class="seg"><button id="ronline" aria-pressed="false">Go online</button><button id="rgps">Use my GPS</button></div>
   <div id="rbody2" style="margin-top:16px"></div>
+</div></section>
+
+<section class="sheet" id="manager" hidden><div class="in">
+  <button class="back" data-logout>Log out</button>
+  <h2>Control room</h2>
+  <div class="stats" id="mstats"></div>
+  <div class="tabs" style="position:static;padding:0 0 8px"><button class="tab" role="tab" data-mt="live">Live</button><button class="tab" role="tab" data-mt="riders">Riders</button><button class="tab" role="tab" data-mt="numbers">Numbers</button></div>
+  <div id="mbody"></div>
 </div></section>
 
 <section class="sheet" id="loc" hidden><div class="in">
@@ -142,11 +151,11 @@
   <div id="fc" hidden><label for="ac">Invitation code</label><input id="ac" autocomplete="off"></div></div>
   <p id="aerr" style="color:#B4412F;font-weight:800"></p>
   <button class="cta" id="asubmit"><span>Log in</span></button>
-  <p class="note">Demo accounts, password demo1234:<br>cliente@demo.nl · ristorante@demo.nl · rider@demo.nl</p>
+  <p class="note">Demo accounts, password demo1234:<br>cliente@demo.nl · ristorante@demo.nl · rider@demo.nl · manager@demo.nl</p>
   <div class="split"><label class="lang"><select class="langsel" aria-label="Language"><option value="en">English</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="de">Deutsch</option></select></label><button class="link" id="reset">Reset demo data</button></div>
 </div></section>
 
-<nav id="demobar" aria-label="Demo"><button data-as="customer">👤 <span>Customer</span></button><button data-as="restaurant">🍲 <span>Restaurant</span><i hidden></i></button><button data-as="rider">🛵 <span>Rider</span><i hidden></i></button></nav>
+<nav id="demobar" aria-label="Demo"><button data-as="customer">👤 <span>Customer</span></button><button data-as="restaurant">🍲 <span>Restaurant</span><i hidden></i></button><button data-as="rider">🛵 <span>Rider</span><i hidden></i></button><button data-as="manager">📡 <span>Manager</span><i hidden></i></button></nav>
 <div id="toast" role="status" hidden></div>
 <script type="module" src="js/main.js"></script>
 </body>

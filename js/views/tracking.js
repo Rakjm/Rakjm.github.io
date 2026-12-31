@@ -1,7 +1,7 @@
 import { showHome } from "./home.js";
 import { etaMin, mapSVG } from "../geo.js";
 import { T } from "../i18n.js";
-import { RIDER } from "../services/location.js";
+import { riderById, riderName } from "../services/fleet.js";
 import {
   STATUSES,
   STATUS_ICONS,
@@ -38,11 +38,13 @@ export function renderTracking() {
     : i == 4
       ? T("Enjoy your meal.")
       : i == 3
-        ? T("Rider {0} is on the way · arrives in about {1} min", RIDER.name, etaMin(state.order))
+        ? state.order.startedAt || riderById(state.order.rider)?.live
+          ? T("Rider {0} is on the way · arrives in about {1} min", riderName(state.order), etaMin(state.order))
+          : T("Rider {0} has another stop first, then comes to you.", riderName(state.order))
         : i == 0
           ? T("Waiting for the restaurant to accept your order.")
-          : state.order.rider
-            ? T("Rider {0} accepted your order.", RIDER.name)
+          : state.order.rider && state.order.ack
+            ? T("Rider {0} accepted your order.", riderName(state.order))
             : i == 1 && state.order.prep
               ? T("The kitchen needs about {0} min.", state.order.prep)
               : i == 2 && state.order.mode == "pickup"

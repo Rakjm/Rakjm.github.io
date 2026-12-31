@@ -12,6 +12,7 @@ export const icon = name => `<svg class="i" aria-hidden="true"><use href="#i-${n
 const NEEDS = {
   rest: "restaurant",
   rider: "rider",
+  manager: "manager",
   cart: "customer",
   done: "customer",
   mine: "customer",
