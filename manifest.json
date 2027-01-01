@@ -2,7 +2,7 @@
  "id": "/",
  "name": "Yalla Delivery",
  "short_name": "Yalla",
- "description": "Order food and groceries delivery in Amsterdam",
+ "description": "Order food and groceries delivery in Haarlem",
  "start_url": "/",
  "scope": "/",
  "display": "standalone",

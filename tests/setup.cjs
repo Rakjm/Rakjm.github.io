@@ -8,7 +8,7 @@ const server = http.createServer((q, s) => {
   if (!fs.existsSync(f)) return s.writeHead(404).end();
   s.writeHead(200, { "Content-Type": TYPES[path.extname(f)] || "text/plain" }).end(fs.readFileSync(f));
 });
-const place = { lat: "52.3702", lon: "4.8952", display_name: "Damrak 1, Amsterdam", address: { road: "Damrak", house_number: "1", postcode: "1012 LG", city: "Amsterdam" } };
+const place = { lat: "52.3812", lon: "4.6363", display_name: "Grote Markt 1, Haarlem", address: { road: "Grote Markt", house_number: "1", postcode: "2011 RD", city: "Haarlem" } };
 
 
 exports.run = test => (async () => {

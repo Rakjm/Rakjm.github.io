@@ -25,7 +25,7 @@ run(async ({ ctx, url }) => {
   await p.selectOption("#sort", "fast"); await snap("ordinamento"); await click('[data-fav="2"]'); await click('[data-f="Favourites"]'); await snap("preferiti"); await click('[data-f="All"]');
   await click('#nav [data-nav="orders"]'); await snap("storico"); await click("[data-re]"); await snap("riordino"); await click("#cart [data-close]"); await click("[data-home]");
   await click('#home [data-mode="pickup"]'); await snap("ritiro"); await click('#home [data-mode="delivery"]');
-  await click(".where"); await p.fill("#aq", "Damrak 1"); await click("#asearch"); await click("[data-ai]"); await snap("indirizzo"); await click("#aok"); await snap("indirizzo ok");
+  await click(".where"); await p.fill("#aq", "Grote Markt 1"); await click("#asearch"); await click("[data-ai]"); await snap("indirizzo"); await click("#aok"); await snap("indirizzo ok");
   // GPS negato
   await click(".where"); await click("#gps"); await p.waitForFunction(() => /denied/.test(document.querySelector("#amsg").textContent)); await snap("gps negato"); await click("[data-lclose]");
   // ordine
@@ -49,7 +49,7 @@ run(async ({ ctx, url }) => {
   await login("rider"); await p.waitForSelector("#rider:visible"); await snap("rider offline"); await click("#ronline"); await snap("rider online");
   await click('[data-acj="1043"]'); await snap("consegna accettata"); await click("[data-pick]"); await p.clock.runFor(5000); await snap("in viaggio"); await p.clock.runFor(25000); await snap("arrivato"); await click("[data-del]"); await snap("consegnato");
   await click("#rgps"); await p.waitForFunction(() => /denied/.test(document.querySelector("#gpserr").textContent)); await snap("rider gps negato");
-  await ctx.grantPermissions(["geolocation"]); await ctx.setGeolocation({ latitude: 52.371, longitude: 4.89 });
+  await ctx.grantPermissions(["geolocation"]); await ctx.setGeolocation({ latitude: 52.380, longitude: 4.635 });
   await click("#rgps"); await p.waitForFunction(() => !document.querySelector("#gpsnote").hidden); await snap("rider gps attivo"); await click("#rgps"); await logout();
   // ordine rapido + tracking + sessione dopo il ricaricamento
   await login("cliente"); await p.waitForSelector("#home:visible"); assert.match(await text("#active"), /#1043.*\s*Delivered/); await click('#nav [data-nav="account"]'); await click("#testo"); await p.waitForSelector("#done:visible"); await snap("ordine rapido"); await click("[data-dclose]"); assert.match(await text("#active"), /#1044/); await click('[data-track="1044"]'); await snap("nuovo ordine");
@@ -57,9 +57,9 @@ run(async ({ ctx, url }) => {
   // registrazione
   await click('[data-atab="reg"]'); await click('[data-role="restaurant"]'); await p.fill("#an", "Mario <i>R</i>"); await p.fill("#ac", "SBAGLIATO"); await login("mario"); await p.waitForFunction(() => /Invalid/.test(document.querySelector("#aerr").textContent)); await snap("codice invito errato");
   await p.fill("#ac", "pizza-2026"); await click("#asubmit"); await p.waitForSelector("#rest:visible"); await snap("ristorante nuovo");
-  assert.match(await text("#rest .in>p"), /Pizzeria Napoli/);
+  assert.match(await text("#rest .in>p"), /Pizzeria Pomodorino/);
 
-  // La pausa riguarda solo il proprio locale (qui Pizzeria Napoli) e resta dopo un nuovo accesso
+  // La pausa riguarda solo il proprio locale (qui Pizzeria Pomodorino) e resta dopo un nuovo accesso
   await click('[data-open="0"]'); assert.match(await text("#rest .in>p"), /Paused/); await logout();
   await login("ristorante"); await p.waitForSelector("#rest:visible"); assert.match(await text("#rest .in>p"), /accepting orders/); await logout();
   await login("cliente"); await p.waitForSelector("#done:visible"); await click("[data-dclose]");

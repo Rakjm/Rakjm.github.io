@@ -75,7 +75,7 @@ export function riderPos(o) {
     c = storeLatLng(o);
   return r.live ? p : nearby(p, c);
 }
-// Ordine di prova fatto lontano da Amsterdam: il rider simulato parte vicino al ristorante.
+// Ordine di prova fatto lontano da Haarlem: il rider simulato parte vicino al ristorante.
 export const nearby = (p, store) => (distanceKm(p, store) < 15 ? p : [store[0] + 0.006, store[1] - 0.009]);
 
 // Sfondo illustrato: isolati, un parco e i canali. Non corrisponde a strade reali.

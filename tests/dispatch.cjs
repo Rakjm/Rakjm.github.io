@@ -15,7 +15,7 @@ run(async ({ ctx, url }) => {
     const setup = (riders, list) => { fleet.splice(0, 9, ...riders); orders.splice(0, 99, ...list); };
     const out = {};
     // B è più vicino ma ha già un ordine lontano da qui: vince A
-    setup([{ id: "A", name: "A", ll: [S[0] + 0.012, S[1]], online: true }, { id: "B", name: "B", ll: S, online: true }, { id: "C", name: "C", ll: S, online: false }], [O(1), O(2, { s: 2, rider: "B", seq: 1 })]);
+    setup([{ id: "A", name: "A", ll: [S[0] + 0.012, S[1]], online: true }, { id: "B", name: "B", ll: S, online: true }, { id: "C", name: "C", ll: S, online: false }], [O(1), O(2, { s: 1, rider: "B", seq: 1 })]);
     let l = rank(orders[0], orders); out.busy = l.map(x => x.r.id + (x.busy ? "!" : ""));
     // partenza programmata: niente attesa al ristorante
     out.leave = l[0].leave; out.arrive = l[0].leave + l[0].to;

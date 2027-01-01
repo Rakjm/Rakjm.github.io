@@ -16,7 +16,7 @@ export const state = {
   promo: false,
   tip: 0,
   payment: "iDEAL",
-  address: { t: "Prinsengracht 123, 1015 DV Amsterdam", lat: 52.3744, lon: 4.8897 },
+  address: { t: "Grote Houtstraat 123, Haarlem", lat: 52.3775, lon: 4.6315 },
   // ordine seguito dal cliente
   order: null,
 };

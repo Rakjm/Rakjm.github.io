@@ -10,7 +10,7 @@ run(async ({ ctx, url }) => {
   await as("customer"); await p.waitForSelector("#home:visible");
   await p.click('[data-s="2"]'); await p.click(".add"); await p.click("#oadd"); await p.click("#open"); await p.click("#pay");
   const id = (await p.innerText("#onum")).slice(1);
-  await as("restaurant"); assert.match(await p.innerText("#rest .in>p"), /Pizzeria Napoli/);
+  await as("restaurant"); assert.match(await p.innerText("#rest .in>p"), /Pizzeria Pomodorino/);
   await p.click(`[data-acc="${id}:20"]`); await p.click(`[data-o="${id}"]`);
   await as("rider"); await p.click(`[data-acj="${id}"]`); await p.click(`[data-pick="${id}"]`);
   await as("customer"); await p.waitForFunction(() => /on the way/.test(document.querySelector("#eta").textContent));

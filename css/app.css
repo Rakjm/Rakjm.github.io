@@ -1327,6 +1327,8 @@ label {
   font-size: 15px;
 }
 .badge {
+  flex: none;
+  white-space: nowrap;
   padding: 4px 10px;
   border-radius: 999px;
   background: var(--alt);

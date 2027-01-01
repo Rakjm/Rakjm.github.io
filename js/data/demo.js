@@ -30,11 +30,11 @@ export const STORES = [
     min: 15,
     free: 35,
     r: "4.7",
-    tag: "Dutch and Indonesian classics, Jordaan, Amsterdam",
+    tag: "Dutch and Indonesian classics, Vijfhoek, Haarlem",
     m: GEVEL_MENU,
   },
   {
-    n: "McDonald's",
+    n: "Burger Bakkie",
     c: "Fast food",
     e: "🍔",
     g: "#D9480F",
@@ -60,7 +60,7 @@ export const STORES = [
     },
   },
   {
-    n: "Pizzeria Napoli",
+    n: "Pizzeria Pomodorino",
     c: "Restaurants",
     e: "🍕",
     g: "#9A3412",
@@ -85,7 +85,7 @@ export const STORES = [
     },
   },
   {
-    n: "Albert Heijn",
+    n: "Buurtkruidenier Bloem",
     c: "Groceries",
     e: "🛒",
     g: "#0F766E",
@@ -112,10 +112,10 @@ export const STORES = [
   },
 ];
 [
-  [52.3745, 4.8836],
-  [52.3629, 4.8845],
-  [52.3676, 4.9041],
-  [52.373, 4.8932],
+  [52.3785, 4.6325],
+  [52.3935, 4.6415],
+  [52.3805, 4.6425],
+  [52.3815, 4.6345],
 ].forEach((l, i) => (STORES[i].ll = l));
 export const EMOJI = {
   "Bitterballen (8)": "🧆",
@@ -206,10 +206,10 @@ export const DEMO_ORDERS = [
     id: 1041,
     items: { "Bitterballen (8)": 2, "Radler 0.33 l": 2 },
     total: 26,
-    addr: "Egelantiersgracht 40",
+    addr: "Gierstraat 40",
     status: "preparing",
     s: 0,
-    ll: [52.3772, 4.883],
+    ll: [52.3783, 4.6335],
     prog: 0,
     rider: false,
     tip: 1,
@@ -219,10 +219,10 @@ export const DEMO_ORDERS = [
     id: 1042,
     items: { "Nasi goreng speciaal": 1, Kaassoufflé: 1 },
     total: 20,
-    addr: "Westerstraat 18",
+    addr: "Zijlstraat 18",
     status: "new",
     s: 0,
-    ll: [52.3795, 4.8902],
+    ll: [52.3822, 4.633],
     prog: 0,
     rider: false,
     tip: 0,
@@ -244,11 +244,11 @@ export const DEMO_STATS = { orders: 12, revenue: 312 };
 
 // Flotta di partenza. Le zone sono indicative: l'assegnazione guarda la posizione, non la zona.
 export const FLEET = [
-  { id: "daan", name: "Daan", zone: "Centrum", ll: [52.3738, 4.886] },
-  { id: "sara", name: "Sara", zone: "De Pijp", ll: [52.3556, 4.8925] },
-  { id: "milan", name: "Milan", zone: "Zuid", ll: [52.3505, 4.8785] },
-  { id: "noor", name: "Noor", zone: "Floater", ll: [52.3645, 4.899] },
-  { id: "luca", name: "Luca", zone: "Floater", ll: [52.3632, 4.8812] },
+  { id: "daan", name: "Daan", zone: "Centrum", ll: [52.3795, 4.6345] },
+  { id: "sara", name: "Sara", zone: "Haarlem-Noord", ll: [52.396, 4.643] },
+  { id: "milan", name: "Milan", zone: "Schalkwijk", ll: [52.3625, 4.651] },
+  { id: "noor", name: "Noor", zone: "Floater", ll: [52.382, 4.6485] },
+  { id: "luca", name: "Luca", zone: "Floater", ll: [52.386, 4.637] },
 ].map(r => ({ ...r, online: false, live: false }));
 
 // Impostazioni della centrale. I costi sono ipotesi modificabili dal pannello:
@@ -266,17 +266,18 @@ export const SETTINGS = {
 };
 
 // Serata simulata: [minuto di arrivo, locale, minuti dichiarati, minuti reali, indirizzo, posizione].
+// Le coordinate sono approssimative.
 export const SIM_ORDERS = [
-  [0, 0, 10, 10, "Prinsengracht 263", [52.3752, 4.884]],
-  [1, 1, 8, 9, "Ceintuurbaan 120", [52.3545, 4.8885]],
-  [2, 2, 12, 12, "Sarphatistraat 40", [52.3617, 4.9045]],
-  [3, 1, 9, 8, "Frans Halsstraat 26", [52.3565, 4.8895]],
-  [5, 3, 5, 5, "Nieuwmarkt 4", [52.3723, 4.9003]],
-  [6, 2, 12, 21, "Plantage Middenlaan 14", [52.3666, 4.9125]],
-  [8, 0, 12, 12, "Rozengracht 88", [52.3727, 4.8785]],
-  [9, 1, 10, 10, "Cornelis Schuytstraat 30", [52.3535, 4.8735]],
-  [11, 1, 9, 10, "Van Baerlestraat 55", [52.3572, 4.8795]],
-  [13, 2, 10, 10, "Weesperstraat 61", [52.3643, 4.9075]],
-  [14, 0, 10, 10, "Haarlemmerdijk 70", [52.3822, 4.8885]],
-  [16, 1, 8, 8, "Gerard Doustraat 90", [52.3565, 4.8925]],
+  [0, 0, 10, 10, "Zijlweg 60", [52.3835, 4.6235]],
+  [1, 1, 8, 9, "Rijksstraatweg 150", [52.3985, 4.644]],
+  [2, 2, 12, 12, "Amsterdamstraat 40", [52.3812, 4.6525]],
+  [3, 1, 9, 8, "Kleverparkweg 26", [52.3925, 4.6345]],
+  [5, 3, 5, 5, "Nieuwe Gracht 12", [52.3845, 4.6365]],
+  [6, 2, 12, 21, "Schalkwijkerstraat 14", [52.3765, 4.6455]],
+  [8, 0, 12, 12, "Wagenweg 88", [52.3715, 4.628]],
+  [9, 1, 10, 10, "Schoterweg 30", [52.3915, 4.6395]],
+  [11, 1, 9, 10, "Planetenlaan 55", [52.4045, 4.6425]],
+  [13, 2, 10, 10, "Zomervaart 61", [52.379, 4.655]],
+  [14, 0, 10, 10, "Leidsevaart 70", [52.3775, 4.625]],
+  [16, 1, 8, 8, "Generaal Cronjéstraat 90", [52.3955, 4.642]],
 ];

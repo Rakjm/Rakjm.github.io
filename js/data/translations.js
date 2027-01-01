@@ -1,10 +1,10 @@
 export const TRANSLATIONS = {
   Customer: ["Cliente", "Klant", "Kunde"],
   Restaurant: ["Ristorante", "Restaurant", "Restaurant"],
-  "Dutch and Indonesian classics, Jordaan, Amsterdam": [
-    "Classici olandesi e indonesiani, Jordaan, Amsterdam",
-    "Nederlandse en Indonesische klassiekers, Jordaan, Amsterdam",
-    "Niederländische und indonesische Klassiker, Jordaan, Amsterdam",
+  "Dutch and Indonesian classics, Vijfhoek, Haarlem": [
+    "Classici olandesi e indonesiani, Vijfhoek, Haarlem",
+    "Nederlandse en Indonesische klassiekers, Vijfhoek, Haarlem",
+    "Niederländische und indonesische Klassiker, Vijfhoek, Haarlem",
   ],
   delivery: ["consegna", "bezorging", "Lieferung"],
   "Min. order": ["Ordine min.", "Min. bestelling", "Mindestbestellwert"],
@@ -381,10 +381,10 @@ export const TRANSLATIONS = {
     "Ungültiger Einladungscode.",
   ],
   "Street, number, city": ["Via, numero, città", "Straat, huisnummer, plaats", "Straße, Hausnummer, Ort"],
-  "Demo mockup. Brand names are used for illustration only, with no affiliation.": [
-    "Demo di prova. I nomi dei marchi sono usati solo a scopo illustrativo, senza alcuna affiliazione.",
-    "Demo-mockup. Merknamen worden alleen ter illustratie gebruikt, zonder enige affiliatie.",
-    "Demo-Mockup. Markennamen dienen nur zur Illustration, ohne Verbindung zu den Unternehmen.",
+  "Demo. Restaurants, menus and prices are invented.": [
+    "Demo. Ristoranti, menu e prezzi sono inventati.",
+    "Demo. Restaurants, menu's en prijzen zijn verzonnen.",
+    "Demo. Restaurants, Speisekarten und Preise sind erfunden.",
   ],
   "Demo: tap Restaurant at the top to accept this order, then Rider to deliver it.": [
     "Demo: tocca Ristorante in alto per accettare l'ordine, poi Rider per consegnarlo.",
@@ -421,7 +421,7 @@ export const TRANSLATIONS = {
   "New order": ["Nuovo ordine", "Nieuwe bestelling", "Neue Bestellung"],
   "New delivery available": ["Nuova consegna disponibile", "Nieuwe bezorging beschikbaar", "Neue Lieferung verfügbar"],
   "Reset demo data": ["Azzera i dati demo", "Demogegevens wissen", "Demodaten zurücksetzen"],
-  "Amsterdam, at your door.": ["Amsterdam, a casa tua.", "Amsterdam, bij jou thuis.", "Amsterdam, direkt zu dir."],
+  "Haarlem, at your door.": ["Haarlem, a casa tua.", "Haarlem, bij jou thuis.", "Haarlem, direkt zu dir."],
   "Deliver to": ["Consegna a", "Bezorgen naar", "Liefern an"],
   Home: ["Home", "Home", "Start"],
   Account: ["Account", "Account", "Konto"],
